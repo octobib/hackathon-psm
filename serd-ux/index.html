@@ -3,38 +3,133 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maison Serd'UX – Hackathon PSM 2026</title>
+  <title>Maison Serd'UX – Archives en clair – Hackathon PSM 2026</title>
+  <meta name="description" content="Maison Serd'UX, Hackathon PSM 2026 : convertir les registres numérisés des Archives du Doubs avec une IA locale ou en ligne, puis naviguer dans les archives du Pays de Montbéliard.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital@1&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <style>
     /* Couleurs de la maison Serd'UX */
     :root {
-      --fond: #2f4410;      /* couleur principale (fond de l'affiche) */
+      --fond: #2f4410;       /* couleur principale (fond de l'affiche) */
       --fond-clair: #3d5717; /* nuance pour les blocs */
-      --accent: #b5d65a;    /* couleur d'accent (sous-titre, filets) */
+      --fond-sombre: #24350b;
+      --accent: #b5d65a;     /* vert clair */
       --texte: #ffffff;
+      --doux: #e4edcf;
+      --papier: #f5efe0;     /* fond « registre » */
+      --encre: #2b2418;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: "Inter", system-ui, sans-serif;
       background: var(--fond);
       color: var(--texte);
+      line-height: 1.65;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
-    header { border-top: 6px solid var(--accent); text-align: center; padding: 4rem 1.5rem 3rem; }
+    a { color: var(--accent); }
+
+    header { border-top: 6px solid var(--accent); text-align: center; padding: 4rem 1.5rem 2.5rem; }
     .surtitre { color: var(--accent); letter-spacing: .3em; font-size: .8rem; font-weight: 600; text-transform: uppercase; }
     h1 { font-family: "Cinzel", serif; font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.05; margin: 1.5rem 0; }
     .filet { width: 60px; height: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
     .theme { color: var(--accent); letter-spacing: .15em; font-weight: 600; text-transform: uppercase; }
     .devise { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.3rem; opacity: .85; margin-top: .6rem; }
-    main { flex: 1; max-width: 900px; width: 100%; margin: 0 auto; padding: 0 1.5rem 3rem; }
-    section { background: var(--fond-clair); border-left: 4px solid var(--accent); border-radius: 6px; padding: 1.5rem; margin-bottom: 1.5rem; }
-    h2 { font-family: "Cinzel", serif; color: var(--accent); margin-bottom: .6rem; }
-    footer { background: #fff; color: #222; padding: 1rem 1.5rem; font-size: .85rem; }
-    footer a { color: var(--fond); }
-  </style>
+    .projet-titre { font-family: "Cinzel", serif; font-size: clamp(1.4rem, 3.5vw, 2rem); margin-top: 2.5rem; }
+    .projet-accroche { color: var(--doux); max-width: 660px; margin: .6rem auto 0; }
+
+    nav.sommaire { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; padding: 0 1.5rem 2.5rem; }
+    nav.sommaire a { color: var(--doux); text-decoration: none; border: 1px solid rgba(181,214,90,.45); border-radius: 999px; padding: .3rem .9rem; font-size: .85rem; }
+    nav.sommaire a:hover { background: var(--fond-clair); color: var(--texte); }
+
+    main { flex: 1; max-width: 920px; width: 100%; margin: 0 auto; padding: 0 1.5rem 3rem; }
+    section { background: var(--fond-clair); border-left: 4px solid var(--accent); border-radius: 6px; padding: 1.75rem 1.75rem 1.5rem; margin-bottom: 1.75rem; }
+    .chapitre { color: var(--accent); font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; font-weight: 600; }
+    h2 { font-family: "Cinzel", serif; color: var(--accent); font-size: 1.55rem; line-height: 1.25; margin: .2rem 0 1rem; }
+    h3 { font-family: "Cinzel", serif; color: var(--texte); font-size: 1.1rem; margin: 1.4rem 0 .4rem; }
+    p, li { color: var(--doux); }
+    p + p { margin-top: .9rem; }
+    strong { color: var(--texte); }
+    ul.liste { margin: .6rem 0 0 1.2rem; }
+    ul.liste li + li { margin-top: .35rem; }
+    code { background: var(--fond-sombre); color: var(--accent); border-radius: 4px; padding: .05rem .35rem; font-size: .88em; }
+
+    /* Chiffres clés */
+    .chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: .9rem; margin: 1.3rem 0 .4rem; }
+    .chiffres div { background: var(--fond-sombre); border-radius: 6px; padding: 1rem; text-align: center; }
+    .chiffres b { display: block; font-family: "Cinzel", serif; color: var(--accent); font-size: 1.45rem; line-height: 1.2; }
+    .chiffres span { font-size: .82rem; color: var(--doux); }
+
+    /* Cartes des fonds */
+    .fonds { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .fond { background: var(--fond-sombre); border-radius: 6px; padding: 1.1rem 1.2rem; }
+    .fond h3 { margin: 0 0 .4rem; font-size: 1.02rem; color: var(--accent); }
+    .fond p { font-size: .92rem; }
+
+    /* Arborescence du fonds 15Q */
+    .arbo { background: var(--fond-sombre); border-radius: 6px; padding: 1rem 1.2rem; font-size: .9rem; margin: 1rem 0; }
+    .arbo ul { list-style: none; margin-left: 1.1rem; }
+    .arbo > ul { margin-left: 0; }
+    .arbo li { position: relative; padding-left: .9rem; color: var(--doux); }
+    .arbo li::before { content: "›"; position: absolute; left: 0; color: var(--accent); }
+    .arbo .ici { color: var(--texte); font-weight: 600; }
+    .arbo .ici::after { content: " ← l'échantillon"; color: var(--accent); font-weight: 400; font-size: .82rem; }
+
+    /* Extrait de registre */
+    .registre { background: var(--papier); color: var(--encre); border-radius: 6px; padding: 1rem 1rem .6rem; margin: 1.2rem 0 .4rem; overflow-x: auto; }
+    .registre .entete { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.15rem; text-align: center; margin-bottom: .6rem; }
+    .registre table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: .85rem; }
+    .registre th { font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; border: 1px solid #b9ad92; padding: .4rem; background: #ebe2cc; color: #4a3f2b; }
+    .registre td { border: 1px solid #d3c8ad; padding: .4rem; vertical-align: top; color: var(--encre); }
+    .registre td.num { color: #8a2c1a; font-weight: 700; text-align: center; }
+    .registre .doute { color: #8a2c1a; }
+    .registre abbr { text-decoration: underline dotted #8a2c1a; cursor: help; }
+    .legende { font-size: .82rem; color: var(--doux); opacity: .9; text-align: center; margin-top: .3rem; }
+
+    /* Chaîne de traitement */
+    ol.chaine { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; margin: 1.2rem 0; counter-reset: etape; }
+    ol.chaine li { counter-increment: etape; background: var(--fond-sombre); border-top: 3px solid var(--accent); border-radius: 6px; padding: .9rem .9rem 1rem; font-size: .9rem; }
+    ol.chaine li::before { content: counter(etape); display: block; font-family: "Cinzel", serif; color: var(--accent); font-size: 1.4rem; line-height: 1; margin-bottom: .35rem; }
+    ol.chaine b { display: block; color: var(--texte); margin-bottom: .15rem; }
+
+    /* Comparatif local / en ligne */
+    table.compare { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .9rem; }
+    table.compare th, table.compare td { padding: .55rem .7rem; border-bottom: 1px solid rgba(181,214,90,.25); text-align: left; vertical-align: top; }
+    table.compare th { color: var(--accent); font-family: "Cinzel", serif; font-weight: 600; }
+    table.compare td:first-child { color: var(--texte); font-weight: 600; white-space: nowrap; }
+
+    pre { background: var(--fond-sombre); border-radius: 6px; padding: 1rem; overflow-x: auto; margin: .8rem 0; }
+    pre code { background: none; padding: 0; color: #eef5d8; font-size: .85rem; }
+
+    /* Fonctions de navigation */
+    .fonctions { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .fonction { background: var(--fond-sombre); border-radius: 6px; padding: 1rem 1.1rem; }
+    .fonction h3 { margin: 0 0 .35rem; font-size: 1rem; }
+    .fonction p { font-size: .9rem; }
+
+    .sources ol { margin: .6rem 0 0 1.3rem; font-size: .85rem; }
+    .sources li + li { margin-top: .3rem; }
+
+    footer { background: var(--fond-clair); border-top: 2px solid var(--accent); color: var(--doux); padding: 1rem 1.5rem; font-size: .85rem; text-align: center; }
+    footer a { color: var(--accent); }
+  
+    /* Ajouts ton hackathon */
+    .badge { display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+             border-radius: 4px; padding: .1rem .45rem; margin-right: .4rem; vertical-align: middle; }
+    .badge.must { background: var(--accent); color: var(--fond-sombre); }
+    .badge.bonus { border: 1px solid var(--accent); color: var(--accent); }
+    .gros { font-family: "Cinzel", serif; color: var(--texte); font-size: 1.25rem; line-height: 1.4; margin: .4rem 0 1rem; }
+    .defi { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.2rem 0; }
+    .defi div { background: var(--fond-sombre); border-radius: 6px; padding: 1.1rem 1.2rem; }
+    .defi b { display: block; font-family: "Cinzel", serif; color: var(--accent); font-size: 1.15rem; margin-bottom: .3rem; }
+    @media (max-width: 640px) { .defi { grid-template-columns: 1fr; } }
+    .jury { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; margin-top: .8rem; }
+    .jury div { background: var(--fond-sombre); border-radius: 6px; padding: .8rem; font-size: .88rem; }
+    .jury b { display: block; color: var(--accent); }
+</style>
 </head>
 <body>
   <header>
@@ -43,20 +138,277 @@
     <div class="filet"></div>
     <p class="theme">Conception d'interfaces</p>
     <p class="devise">« Forma sequitur usum »</p>
+
+    <p class="projet-titre">Défi : Archives en clair</p>
+    <p class="projet-accroche">Des millions de pages d'archives sont en ligne. Presque personne ne sait les lire.
+      Ton équipe a une journée pour changer ça, avec une IA et une interface qui donne envie de fouiller.</p>
   </header>
 
+  <nav class="sommaire" aria-label="Sommaire">
+    <a href="#archives">Le terrain de jeu</a>
+    <a href="#fonds">Le fonds à dompter</a>
+    <a href="#projet">Ta mission</a>
+    <a href="#navigation">L'interface</a>
+    <a href="#defis">Démo et jury</a>
+  </nav>
+
   <main>
-    <!-- À compléter : présentation du projet -->
-    <section>
-      <h2>Le projet</h2>
-      <p>Description à venir…</p>
+
+    <!-- 1. Le terrain de jeu -->
+    <section id="archives">
+      <p class="chapitre">Le terrain de jeu</p>
+      <h2>Sept siècles de mémoire, à portée de clic… en théorie</h2>
+      <p class="gros">Le Pays de Montbéliard, c'est une ville frontière, un comté wurtembergeois devenu français en 1793, et le berceau de Peugeot.
+        Il en reste des kilomètres d'archives.</p>
+
+      <div class="chiffres">
+        <div><b>1283</b><span>la charte de franchises, plus vieux document des Archives de Montbéliard</span></div>
+        <div><b>1571</b><span>les premiers registres paroissiaux de la ville</span></div>
+        <div><b>≈ 22 km</b><span>de rayonnages aux Archives du Doubs</span></div>
+        <div><b>&gt; 1 million</b><span>d'images en ligne sur le portail du Doubs</span></div>
+      </div>
+
+      <div class="fonds">
+        <article class="fond">
+          <h3>Archives du Doubs</h3>
+          <p>Tout l'état civil du département jusqu'en 1912 est en ligne depuis novembre 2026, après dix ans de numérisation.
+            Les cadastres anciens de l'agglomération y sont aussi.</p>
+        </article>
+        <article class="fond">
+          <h3>Archives de Montbéliard</h3>
+          <p>2,5 km de documents : état civil depuis 1571, cadastre de 1812, 1 500 cartes postales,
+            130 affiches de 14-18, et les archives des usines qui ont fait la ville.</p>
+        </article>
+        <article class="fond">
+          <h3>Terre Blanche</h3>
+          <p>Le coffre-fort de Peugeot et Citroën, dans une ancienne usine d'outillage à Hérimoncourt :
+            des millions de documents, photos, plans et films. Fermé au public, ouvert aux étudiants et chercheurs.</p>
+        </article>
+        <article class="fond">
+          <h3>Pays de Montbéliard Agglomération</h3>
+          <p>Pays d'art et d'histoire depuis 1992, avec un patrimoine industriel étudié en détail par l'Inventaire régional.</p>
+        </article>
+      </div>
+
+      <p style="margin-top:1.2rem"><strong>Le problème ?</strong> Tout ça est en ligne sous forme d'images. Pas de recherche par nom,
+        une écriture à la plume, un jargon d'archiviste. Pour 99 % des gens, c'est un mur. <strong>Ton job : le faire tomber.</strong></p>
     </section>
-    <!-- À compléter : équipe, démo, captures, etc. -->
+
+    <!-- 2. Le registre -->
+    <section id="fonds">
+      <p class="chapitre">Le fonds à dompter</p>
+      <h2>Ton adversaire du jour : un fonds entier</h2>
+      <p>Au XIXe siècle, le fisc ne laisse filer aucun héritage. Dès qu'un habitant meurt ou disparaît, le bureau de l'Enregistrement
+        ouvre une ligne à son nom dans la <strong>table des successions et absences</strong>.
+        Résultat : un recensement de tous les défunts du territoire, avec leur métier, leur village, leur âge, leur situation de famille.
+        Une mine d'or pour les familles et les historiens.</p>
+      <p>Et ce n'est qu'une série parmi d'autres. Le fonds du bureau de Montbéliard couvre <strong>près d'un siècle et demi</strong>,
+        de 1824 à 1968 : tables des décès, des successions, des testaments, des donations, fiches de décès…
+        Des milliers d'images, toutes illisibles pour une machine aujourd'hui. <strong>C'est ce fonds que tu affrontes.</strong></p>
+
+      <div class="arbo" aria-label="Organisation du fonds du bureau de l'Enregistrement de Montbéliard">
+        <ul>
+          <li><strong>Bureau de l'Enregistrement de Montbéliard</strong> (Archives du Doubs, série Q)
+            <ul>
+              <li>Tables des décès</li>
+              <li>Table des successions acquittées</li>
+              <li>Tables des successions et absences
+                <ul>
+                  <li>Août 1824 – décembre 1895 : douze registres
+                    <ul><li class="ici">Juillet 1855 – mars 1860, cote 15Q375, 155 images</li></ul>
+                  </li>
+                  <li>1896 – 1954</li>
+                  <li>1955 – 1968</li>
+                </ul>
+              </li>
+              <li>Fiches de décès, tables des testaments, des donations…</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <h3>Ta preuve de concept : un échantillon</h3>
+      <p>Impossible de tout convertir en une journée. La règle du jeu : <strong>prendre un échantillon représentatif, le traiter de bout en bout,
+        et prouver que la méthode tient à l'échelle du fonds.</strong> L'échantillon de départ : quelques pages du registre 15Q375
+        (juillet 1855 – mars 1860). À toi de le compléter par une page plus ancienne, une plus récente, une plus abîmée.</p>
+      <p>Voilà à quoi ressemble une page de l'échantillon, une fois lue par une IA. Les points d'interrogation et les « illisible » sont là exprès :
+        une bonne IA dit quand elle doute.</p>
+
+      <div class="registre" role="region" aria-label="Extrait transcrit du registre 15Q375, folio 9">
+        <p class="entete">Table des Successions et Absences — folio 9 (extrait transcrit)</p>
+        <table>
+          <thead>
+            <tr><th>N°</th><th>Nom</th><th>Prénoms</th><th>Profession</th><th>Domicile</th><th>Âge</th><th>Date du décès</th><th>Situation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">22</td><td>Amstoutz</td><td>Paul</td><td>[sans]</td><td><abbr title="commune">com.</abbr> de Montbéliard à Allondans <span class="doute">(?)</span></td><td>47</td><td>14 avril 1857</td><td>célibataire</td></tr>
+            <tr><td class="num">23</td><td>Ablitzen</td><td>Charles Louis</td><td class="doute">[illisible]</td><td>Ste-Suzanne</td><td>19</td><td>15 août 1857</td><td>marié</td></tr>
+            <tr><td class="num">24</td><td>Amey</td><td>Catherine</td><td>[sans]</td><td>Courcelles</td><td>16</td><td>22 <abbr title="septembre">7<sup>bre</sup></abbr> 1857</td><td>célibataire</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="legende">Premier essai de transcription par IA sur l'échantillon (registre 15Q375). À vérifier sur l'original.</p>
+
+      <p style="margin-top:1rem"><strong>Ce qui t'attend :</strong> 155 images pour un seul registre, et des dizaines de registres derrière.
+        De la cursive qui change d'une décennie à l'autre, des abréviations piégeuses (<em>7<sup>bre</sup></em> veut dire septembre, pas juillet !),
+        des doubles pages, des colonnes qui débordent. Et zéro moteur de recherche à l'intérieur.</p>
+    </section>
+
+    <!-- 3. La mission -->
+    <section id="projet">
+      <p class="chapitre">Ta mission</p>
+      <h2>Convertir, puis faire naviguer</h2>
+
+      <div class="defi">
+        <div><b>1 · Convertir</b>Une IA de vision lit chaque page et la transforme en données propres : une ligne du registre devient une fiche.</div>
+        <div><b>2 · Naviguer</b>Une interface où n'importe qui retrouve un ancêtre en quelques secondes, et remonte à l'image d'origine en un clic.</div>
+      </div>
+
+      <h3>Ton pipeline en 6 étapes</h3>
+      <ol class="chaine">
+        <li><b>Récupérer</b>Les images, avec leur cote et leur lien permanent (ARK) sur le portail des Archives.</li>
+        <li><b>Préparer</b>Redresser, contraster, découper la double page.</li>
+        <li><b>Lire</b>L'IA de vision transcrit chaque ligne en JSON.</li>
+        <li><b>Douter</b>Un score de confiance par champ. On marque, on n'invente jamais.</li>
+        <li><b>Valider</b>Un humain corrige, chaque correction est tracée.</li>
+        <li><b>Publier</b>Les données nourrissent l'interface et un export CSV.</li>
+      </ol>
+
+      <h3>Local ou cloud ? Choisis ton camp, ou fais les deux</h3>
+      <table class="compare">
+        <thead><tr><th></th><th>IA locale</th><th>IA en ligne</th></tr></thead>
+        <tbody>
+          <tr><td>Outil</td><td>LM Studio + un modèle de vision ouvert (Gemma 4, Ministral 3…)</td><td>API d'un grand modèle (Claude…)</td></tr>
+          <tr><td>Données</td><td>Rien ne sort de la machine</td><td>Les images partent sur un serveur externe</td></tr>
+          <tr><td>Coût</td><td>Gratuit, mais il faut une bonne carte graphique</td><td>Payant à la page, n'importe quel PC suffit</td></tr>
+          <tr><td>Qualité</td><td>Solide sur les pages propres</td><td>Plus fort sur les pages coriaces</td></tr>
+        </tbody>
+      </table>
+      <p>Les équipes qui comparent les deux sur les mêmes pages, chiffres à l'appui (précision, temps, coût par page), marquent des points.</p>
+
+      <h3>Le format à viser</h3>
+<pre><code>{
+  "source": { "cote": "15Q375", "image": 3, "folio": 9,
+              "ark": "archives.doubs.fr/ark:/25993/…" },
+  "numero": 23,
+  "nom": "Ablitzen", "prenoms": "Charles Louis",
+  "profession": null,  "profession_brut": "[illisible]",
+  "domicile": "Sainte-Suzanne", "age": 19,
+  "date_deces": "1857-08-15", "situation": "marié",
+  "confiance": { "nom": 0.92, "profession": 0.10, "domicile": 0.88 },
+  "valide_par": null
+}</code></pre>
+      <p class="legende" style="text-align:left">Exemple indicatif : à toi de l'adapter.</p>
+
+      <h3>Le vrai superpouvoir : croiser les données</h3>
+      <p>Une image ne se croise avec rien. Une donnée structurée, si. Dès qu'une ligne du registre devient une fiche avec un nom,
+        une date et une commune, elle peut <strong>rencontrer d'autres sources</strong> : l'acte de décès dans l'état civil numérisé,
+        la parcelle du domicile sur le cadastre ancien, les autres séries du même bureau (testaments, donations, tables des décès),
+        une carte postale de la rue, ou les référentiels de data.gouv.fr pour placer chaque commune sur une carte.
+        Un ancêtre isolé devient une famille, un village, un métier, une époque.</p>
+      <p>Avec des milliers de fiches, on change d'échelle : <strong>cartographier la mortalité, suivre les métiers ouvriers,
+        repérer les mobilités</strong> d'un village à l'autre au fil de l'industrialisation. Côté interface, l'enjeu est délicat :
+        proposer les rapprochements (« cette personne apparaît peut-être aussi dans… ») avec leur niveau de certitude,
+        sans jamais fusionner deux homonymes en silence. La clé du croisement (nom, prénom, date, commune, cote) se prépare dès le format de données.</p>
+    </section>
+
+    <!-- 4. Interface -->
+    <section id="navigation">
+      <p class="chapitre">L'interface</p>
+      <h2>C'est là que Serd'UX gagne le match</h2>
+      <p>Une IA qui transcrit, tout le monde peut en brancher une. <strong>Une interface qu'une grand-mère, un lycéen et un historien
+        utilisent sans mode d'emploi</strong>, c'est autre chose.</p>
+
+      <div class="fonctions">
+        <article class="fonction">
+          <h3><span class="badge must">Must</span>Recherche tolérante</h3>
+          <p>Tape « Amstutz », trouve « Amstoutz ». L'orthographe de 1857 ne doit bloquer personne.</p>
+        </article>
+        <article class="fonction">
+          <h3><span class="badge must">Must</span>Retour à la source</h3>
+          <p>Un clic sur une ligne, et la zone exacte du scan original s'affiche à côté. La preuve, toujours visible.</p>
+        </article>
+        <article class="fonction">
+          <h3><span class="badge must">Must</span>Deux vues</h3>
+          <p>Le tableau fidèle à la double page pour les pros, des fiches claires pour tout le monde.</p>
+        </article>
+        <article class="fonction">
+          <h3><span class="badge bonus">Bonus</span>Aide à la lecture</h3>
+          <p>Les abréviations s'expliquent au survol, un alphabet ancien montre comment chaque lettre était tracée.</p>
+        </article>
+        <article class="fonction">
+          <h3><span class="badge bonus">Bonus</span>Carte et frise</h3>
+          <p>Les domiciles sur une carte du Pays de Montbéliard, les décès sur une frise. Filtres par commune, année, métier.</p>
+        </article>
+        <article class="fonction">
+          <h3><span class="badge bonus">Bonus</span>Correction participative</h3>
+          <p>Un bouton « Proposer une correction » sur chaque champ. On voit toujours ce qu'a lu l'IA et ce qu'un humain a validé.</p>
+        </article>
+      </div>
+
+      <h3>Non négociable</h3>
+      <ul class="liste">
+        <li><strong>Accessible :</strong> clavier, lecteur d'écran, contrastes, mode gros caractères. Le RGAA n'est pas une option.</li>
+        <li><strong>Léger :</strong> un site statique, des données en JSON, des images chargées seulement quand on les demande.</li>
+        <li><strong>Honnête :</strong> « transcription automatique, à vérifier » tant qu'aucun humain n'a validé.</li>
+      </ul>
+    </section>
+
+    <!-- 5. Démo et jury -->
+    <section id="defis">
+      <p class="chapitre">Démo et jury</p>
+      <h2>Ce qu'on veut voir à la fin de la journée</h2>
+      <ul class="liste">
+        <li><strong>La preuve de concept :</strong> un échantillon d'une dizaine de pages converti de bout en bout, idéalement dans les deux modes, avec tes chiffres (précision, temps, coût par page).</li>
+        <li><strong>Le passage à l'échelle :</strong> combien de temps et combien d'argent pour convertir tout le fonds de 1824 à 1968, en local et en ligne ? Une estimation argumentée, pas un chiffre au hasard.</li>
+        <li><strong>L'interface en ligne</strong>, sur cette page GitHub, utilisable par le jury sur son téléphone.</li>
+        <li><strong>Le crash-test utilisateur :</strong> cinq personnes qui n'ont jamais vu ton interface, trois mini-missions.
+          Retrouver une personne à partir d'un nom mal orthographié, répondre à une question sur l'échantillon
+          (« quel village revient le plus souvent ? »), puis montrer la preuve sur le scan original.
+          Combien réussissent du premier coup, et où est-ce qu'elles bloquent ?</li>
+      </ul>
+
+      <h3>Ce que regarde le jury</h3>
+      <div class="jury">
+        <div><b>Innovation</b>L'idée qui change la façon de lire les archives.</div>
+        <div><b>Prototype</b>Ça marche vraiment sur l'échantillon, et ça tient la route pour tout le fonds.</div>
+        <div><b>UX et design</b>Clair, rapide, accessible, sans mode d'emploi.</div>
+        <div><b>Pertinence</b>Utile aux Archives et à leurs visiteurs.</div>
+        <div><b>Pitch</b>Cinq minutes pour convaincre.</div>
+      </div>
+
+      <h3>Les pièges classiques</h3>
+      <ul class="liste">
+        <li>Croire l'IA sur parole : elle peut inventer un nom avec aplomb. Affiche le doute.</li>
+        <li>« Corriger » l'orthographe d'époque dans la transcription : garde l'original, normalise seulement pour la recherche.</li>
+        <li>Oublier les droits : vérifie les conditions de réutilisation des images, et ne publie que des documents librement communicables.</li>
+        <li>Choisir un échantillon trop facile : une seule page propre ne prouve rien. Varie les époques et les états de conservation.</li>
+        <li>Passer la journée sur l'IA : en Serd'UX, c'est l'interface qui fait la différence.</li>
+      </ul>
+    </section>
+
+    <!-- Sources -->
+    <section class="sources" id="sources">
+      <p class="chapitre">Kit de départ</p>
+      <h2>Liens utiles</h2>
+      <ol>
+        <li><a href="https://archives.doubs.fr">Archives départementales du Doubs</a></li>
+        <li><a href="https://archives.montbeliard.com">Archives municipales de Montbéliard</a></li>
+        <li><a href="https://www.macommune.info/les-archives-de-letat-civil-du-doubs-jusquen-1912-desormais-accessibles-en-ligne/">Macommune.info : l'état civil du Doubs jusqu'en 1912 en ligne</a></li>
+        <li><a href="https://www.rfgenealogie.com/infos/l-etat-civil-ancien-de-montbeliard-est-en-ligne">RFG : l'état civil ancien de Montbéliard est en ligne</a></li>
+        <li><a href="https://www.rfgenealogie.com/infos/un-portail-unique-pour-les-archives-du-doubs">RFG : un portail unique pour les Archives du Doubs</a></li>
+        <li><a href="https://info.fr/montbeliard-couple-allemand-archives-xvie-siecle-genealogie-2026-06/">Info.fr : aux Archives de Montbéliard, des documents du XVIe siècle</a></li>
+        <li><a href="https://laventure-association.com/en/the-terre-blanche-archive-centre/">L'Aventure Peugeot Citroën DS : le centre d'archives de Terre Blanche</a></li>
+        <li><a href="https://patrimoine.bourgognefranchecomte.fr/dossier/pdf/IA25001069">Inventaire du patrimoine : le Pays de Montbéliard et son patrimoine industriel</a></li>
+        <li><a href="https://hls-dhs-dss.ch/fr/articles/007088/2008-09-09/">Dictionnaire historique de la Suisse : Montbéliard</a></li>
+        <li><a href="https://lmstudio.ai">LM Studio, pour faire tourner une IA en local</a></li>
+        <li><a href="https://www.data.gouv.fr">data.gouv.fr : les données publiques ouvertes (référentiel des communes, adresses…), pratique pour placer les domiciles sur une carte</a></li>
+      </ol>
+    </section>
   </main>
 
   <footer>
-    <strong>Maison Serd'UX</strong> · Master Produits et Services Multimédia · UFR STGI
-    · <a href="../index.html">← Toutes les maisons</a>
+    <strong>Maison Serd'UX</strong> · Hackathon PSM 2026 · <a href="../index.html">← Toutes les maisons</a>
   </footer>
 </body>
 </html>
