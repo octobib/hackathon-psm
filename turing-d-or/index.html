@@ -3,37 +3,105 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maison Turing d'Or – Hackathon PSM 2026</title>
+  <title>Maison Turing d'Or – Le tableau augmenté – Hackathon PSM 2026</title>
+  <meta name="description" content="Maison Turing d'Or, Hackathon PSM 2026 : un tableau blanc filmé, traduit en LaTeX et corrigé par une IA locale, projeté en direct.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital@1&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <style>
     /* Couleurs de la maison Turing d'Or */
     :root {
-      --fond: #2a2116;      /* couleur principale (fond de l'affiche) */
+      --fond: #2a2116;       /* couleur principale (fond de l'affiche) */
       --fond-clair: #3a2e1e; /* nuance pour les blocs */
-      --accent: #e2b33c;    /* couleur d'accent (sous-titre, filets) */
+      --accent: #e2b33c;     /* or */
       --texte: #ffffff;
+      --doux: #e9dfc9;       /* texte courant, un peu moins blanc */
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: "Inter", system-ui, sans-serif;
       background: var(--fond);
       color: var(--texte);
+      line-height: 1.65;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
-    header { border-top: 6px solid var(--accent); text-align: center; padding: 4rem 1.5rem 3rem; }
+    a { color: var(--accent); }
+
+    /* En-tête de la maison */
+    header { border-top: 6px solid var(--accent); text-align: center; padding: 4rem 1.5rem 2.5rem; }
     .surtitre { color: var(--accent); letter-spacing: .3em; font-size: .8rem; font-weight: 600; text-transform: uppercase; }
     h1 { font-family: "Cinzel", serif; font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.05; margin: 1.5rem 0; }
     .filet { width: 60px; height: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
     .theme { color: var(--accent); letter-spacing: .15em; font-weight: 600; text-transform: uppercase; }
     .devise { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.3rem; opacity: .85; margin-top: .6rem; }
+    .projet-titre { font-family: "Cinzel", serif; font-size: clamp(1.4rem, 3.5vw, 2rem); margin-top: 2.5rem; }
+    .projet-accroche { color: var(--doux); max-width: 640px; margin: .6rem auto 0; }
+
+    /* Sommaire */
+    nav.sommaire { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; padding: 0 1.5rem 2.5rem; }
+    nav.sommaire a { color: var(--doux); text-decoration: none; border: 1px solid rgba(226,179,60,.45); border-radius: 999px; padding: .3rem .9rem; font-size: .85rem; }
+    nav.sommaire a:hover { background: var(--fond-clair); color: var(--texte); }
+
+    /* Contenu */
     main { flex: 1; max-width: 900px; width: 100%; margin: 0 auto; padding: 0 1.5rem 3rem; }
-    section { background: var(--fond-clair); border-left: 4px solid var(--accent); border-radius: 6px; padding: 1.5rem; margin-bottom: 1.5rem; }
-    h2 { font-family: "Cinzel", serif; color: var(--accent); margin-bottom: .6rem; }
-    footer { background: #fff; color: #222; padding: 1rem 1.5rem; font-size: .85rem; }
-    footer a { color: var(--fond); }
+    section { background: var(--fond-clair); border-left: 4px solid var(--accent); border-radius: 6px; padding: 1.75rem 1.75rem 1.5rem; margin-bottom: 1.75rem; }
+    .chapitre { color: var(--accent); font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; font-weight: 600; }
+    h2 { font-family: "Cinzel", serif; color: var(--accent); font-size: 1.55rem; line-height: 1.25; margin: .2rem 0 1rem; }
+    h3 { font-family: "Cinzel", serif; color: var(--texte); font-size: 1.1rem; margin: 1.4rem 0 .4rem; }
+    p, li { color: var(--doux); }
+    p + p { margin-top: .9rem; }
+    strong { color: var(--texte); }
+    ul.liste { margin: .6rem 0 0 1.2rem; }
+    ul.liste li + li { margin-top: .35rem; }
+
+    .formule { text-align: center; font-size: 1.15rem; margin: 1.2rem 0; color: var(--texte); }
+    .citation { border-left: 2px solid var(--accent); margin: 1.2rem 0; padding: .2rem 0 .2rem 1.1rem;
+                font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.3rem; color: var(--texte); }
+    .citation cite { display: block; font-family: "Inter", sans-serif; font-style: normal; font-size: .8rem; color: var(--accent); margin-top: .3rem; }
+
+    /* Chiffres clés */
+    .chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .9rem; margin: 1.4rem 0 .4rem; }
+    .chiffres div { background: var(--fond); border-radius: 6px; padding: 1rem; text-align: center; }
+    .chiffres b { display: block; font-family: "Cinzel", serif; color: var(--accent); font-size: 1.5rem; line-height: 1.2; }
+    .chiffres span { font-size: .82rem; color: var(--doux); }
+
+    /* Frise des craies */
+    ol.frise { list-style: none; margin: 1.2rem 0 .4rem; border-left: 2px solid rgba(226,179,60,.5); }
+    ol.frise li { position: relative; padding: 0 0 1rem 1.4rem; }
+    ol.frise li::before { content: ""; position: absolute; left: -7px; top: .45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    ol.frise .date { font-family: "Cinzel", serif; color: var(--texte); font-weight: 700; margin-right: .4rem; }
+
+    /* Chaîne de traitement */
+    ol.chaine { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; margin: 1.2rem 0; counter-reset: etape; }
+    ol.chaine li { counter-increment: etape; background: var(--fond); border-top: 3px solid var(--accent); border-radius: 6px; padding: .9rem .9rem 1rem; font-size: .9rem; }
+    ol.chaine li::before { content: counter(etape); display: block; font-family: "Cinzel", serif; color: var(--accent); font-size: 1.4rem; line-height: 1; margin-bottom: .35rem; }
+    ol.chaine b { display: block; color: var(--texte); margin-bottom: .15rem; }
+
+    figure { margin: 1.4rem 0 .4rem; }
+    figure img { width: 100%; border-radius: 6px; display: block; border: 1px solid rgba(226,179,60,.35); }
+    figcaption { font-size: .85rem; color: var(--doux); opacity: .85; margin-top: .5rem; text-align: center; }
+
+    code { background: var(--fond); color: var(--accent); border-radius: 4px; padding: .05rem .35rem; font-size: .9em; }
+    pre { background: var(--fond); border-radius: 6px; padding: 1rem; overflow-x: auto; margin: .8rem 0; }
+    pre code { background: none; padding: 0; color: #f3e7c6; }
+
+    /* Problématiques */
+    .problemes { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .probleme { background: var(--fond); border-radius: 6px; padding: 1.1rem 1.2rem; }
+    .probleme .num { font-family: "Cinzel", serif; color: var(--accent); font-size: .85rem; letter-spacing: .1em; }
+    .probleme h3 { margin: .2rem 0 .45rem; font-size: 1.05rem; }
+    .probleme p { font-size: .92rem; }
+    .probleme .question { margin-top: .6rem; color: var(--texte); font-style: italic; }
+
+    .sources ol { margin: .6rem 0 0 1.3rem; font-size: .85rem; }
+    .sources li + li { margin-top: .3rem; }
+
+    footer { background: var(--fond-clair); border-top: 2px solid var(--accent); color: var(--doux); padding: 1rem 1.5rem; font-size: .85rem; text-align: center; }
+    footer a { color: var(--accent); }
   </style>
 </head>
 <body>
@@ -43,20 +111,237 @@
     <div class="filet"></div>
     <p class="theme">Génération de contenus</p>
     <p class="devise">« Ex datis, creatio »</p>
+
+    <p class="projet-titre">Le tableau augmenté</p>
+    <p class="projet-accroche">Une caméra filme le tableau blanc, une IA traduit l'écriture manuscrite en LaTeX,
+      et le vidéoprojecteur affiche en direct une version propre du cours, corrigée si besoin.</p>
   </header>
 
+  <nav class="sommaire" aria-label="Sommaire">
+    <a href="#riemann">1. Riemann et la machine</a>
+    <a href="#esprit">2. Former l'esprit</a>
+    <a href="#craies">3. La crise des craies</a>
+    <a href="#projet">4. Le projet</a>
+    <a href="#problematiques">5. Problématiques</a>
+  </nav>
+
   <main>
-    <!-- À compléter : présentation du projet -->
-    <section>
-      <h2>Le projet</h2>
-      <p>Description à venir…</p>
+
+    <!-- 1. Contexte : l'IA et l'hypothèse de Riemann -->
+    <section id="riemann">
+      <p class="chapitre">Chapitre 1</p>
+      <h2>20 novembre 2026 : la machine et l'hypothèse de Riemann</h2>
+      <p>En 1859, Bernhard Riemann formule une conjecture sur la fonction zêta, intimement liée à la répartition des nombres premiers :
+        tous ses zéros « non triviaux » auraient une partie réelle égale à un demi.</p>
+      <div class="formule" data-tex="\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^{s}} \qquad \zeta(s) = 0 \ \text{(non trivial)} \;\Longrightarrow\; \operatorname{Re}(s) = \tfrac{1}{2}"></div>
+      <p>Pendant 167 ans, personne n'y parvient. L'hypothèse devient l'un des sept problèmes du millénaire du Clay Mathematics Institute,
+        doté d'un million de dollars. En octobre 2026, une IA d'OpenAI démontre une version affaiblie, la « quasi-hypothèse de Riemann ».
+        Terence Tao salue la plus grande avancée sur le sujet depuis cinquante ans, et estime qu'humains et IA pourraient venir à bout
+        de l'hypothèse complète… vers 2050.</p>
+      <p>Il aura fallu un mois. Le 20 novembre 2026, <strong>Levent Alpöge</strong>, mathématicien chez Anthropic, annonce avoir démontré
+        l'hypothèse de Riemann, et sa version généralisée, en travaillant avec <strong>Claude</strong>.</p>
+      <blockquote class="citation">
+        « Je crois avoir découvert, en travaillant avec Claude, une démonstration de l'hypothèse de Riemann. »
+        <cite>Levent Alpöge, 20 novembre 2026</cite>
+      </blockquote>
+      <p>La démonstration n'est pas un article : c'est un programme écrit en <strong>Lean</strong>, un langage dans lequel un ordinateur
+        vérifie chaque étape d'un raisonnement. Dès le lendemain, la communauté Lean et Mathlib confirme que le théorème formalisé
+        correspond bien à l'énoncé classique, et que l'ensemble compile.</p>
+      <div class="chiffres">
+        <div><b>167 ans</b><span>de 1859 à 2026</span></div>
+        <div><b>17,4 M</b><span>lignes de code Lean</span></div>
+        <div><b>≈ 175 000</b><span>modules vérifiés par la machine</span></div>
+        <div><b>&gt; 250 000</b><span>pages pour la version en langage naturel</span></div>
+      </div>
+      <p>Mais une preuve vérifiée n'est pas encore une preuve <em>comprise</em>. Alpöge a lui-même jugé illisible la version rédigée
+        en langage naturel par l'IA. Plusieurs mathématiciens hésitent encore à parler de « théorème de Riemann » :
+        la machine a certifié, l'humanité doit encore comprendre.</p>
     </section>
-    <!-- À compléter : équipe, démo, captures, etc. -->
+
+    <!-- 2. Former l'esprit -->
+    <section id="esprit">
+      <p class="chapitre">Chapitre 2</p>
+      <h2>Pourquoi former encore l'esprit aux mathématiques ?</h2>
+      <p>Si une machine démontre ce que des générations de chercheurs n'ont pas su démontrer, à quoi bon apprendre les mathématiques ?
+        L'épisode Riemann donne précisément la réponse inverse. Il faut des esprits formés pour <strong>poser les bonnes questions</strong>,
+        pour <strong>vérifier que l'énoncé démontré est bien celui qu'on voulait</strong>, et surtout pour <strong>comprendre</strong>
+        ce que la machine a produit. Une preuve que personne ne comprend n'enseigne rien.</p>
+      <p>Les mathématiques ne s'apprennent pas en regardant un résultat, mais en refaisant le chemin : écrire, se tromper, barrer,
+        recommencer. C'est un geste autant qu'une idée.</p>
+      <h3>Le tableau, lieu de la pensée en train de se faire</h3>
+      <p>Depuis deux siècles, ce geste a un lieu : le tableau. Face à la classe, l'enseignant y <strong>pense à voix haute</strong>.
+        Le tableau impose un rythme humain, celui de la main, que l'esprit peut suivre. Il garde la trace des étapes,
+        accepte l'erreur et l'effacement, et se partage avec toute la salle.
+        Une diapositive montre un résultat ; un tableau montre <strong>comment on y arrive</strong>.</p>
+      <p>Notre projet ne remplace pas le tableau : il le <strong>prolonge</strong>. L'IA s'y met au service du geste,
+        au lieu de le court-circuiter.</p>
+    </section>
+
+    <!-- 3. Anecdote des craies -->
+    <section id="craies">
+      <p class="chapitre">Chapitre 3</p>
+      <h2>La crise des craies : du Japon à la Corée</h2>
+      <p>Pour mesurer l'attachement des mathématiciens au tableau, il suffit de raconter l'histoire d'une craie.
+        La <strong>Hagoromo Fulltouch</strong>, fabriquée au Japon, est réputée pour sa texture douce, son trait net
+        et sa poussière discrète. Le mathématicien Satyan Devadoss la surnomme « la Rolls-Royce des craies ».</p>
+      <ol class="frise">
+        <li><span class="date">1932</span>Fondation à Nagoya de l'entreprise qui deviendra Hagoromo Bungu.</li>
+        <li><span class="date">1990</span>Apogée : environ 90 millions de bâtons vendus dans l'année, et près d'un tiers du marché japonais.</li>
+        <li><span class="date">2014</span>Face au déclin de la craie dans les écoles, l'entreprise annonce sa fermeture. C'est la panique dans les départements de mathématiques.
+          À Stanford, on parle de « tragédie pour les mathématiques ». Des professeurs constituent des réserves pour des années, l'un d'eux pour quinze ans.</li>
+        <li><span class="date">2015</span>L'usine ferme ses portes en mars.</li>
+        <li><span class="date">Le relais</span><strong>Shin Hyung-seok</strong>, professeur de mathématiques en cours du soir en Corée du Sud,
+          avait découvert la craie en 2003, lors d'un voyage au Japon pour étudier les écoles de soutien. Devenu importateur exclusif
+          avec sa société <strong>Sejong Mall</strong>, nommée d'après le roi Sejong, créateur de l'alphabet coréen, il entretient
+          une relation de confiance avec le dirigeant de Hagoromo, Takayasu Watanabe. La fille de celui-ci, qui parle coréen, leur sert d'interprète.</li>
+        <li><span class="date">2016</span>Watanabe confie à Shin la recette et les machines. La Hagoromo renaît en Corée du Sud, fidèle à la recette d'origine, et retrouve le chemin des amphithéâtres du monde entier.</li>
+      </ol>
+      <p>Une craie a ainsi réuni deux pays à l'histoire tourmentée, au nom d'une même passion : bien écrire les mathématiques.
+        Si des chercheurs stockent des craies comme on stocke des trésors, c'est que l'outil d'écriture compte.
+        <strong>Le tableau n'est pas un support : c'est un instrument.</strong></p>
+    </section>
+
+    <!-- 4. Le projet -->
+    <section id="projet">
+      <p class="chapitre">Chapitre 4</p>
+      <h2>Le projet : le tableau augmenté</h2>
+      <p>L'enseignant écrit au feutre sur un tableau blanc ordinaire, comme d'habitude. Une webcam le filme.
+        Dès qu'il s'écarte, une IA lit le tableau et en produit une version mise en forme en <strong>LaTeX</strong>,
+        le langage des mathématiciens. Ce LaTeX sert de <strong>langage pivot</strong> : il s'affiche proprement,
+        se corrige, s'archive et s'exporte.
+        Le vidéoprojecteur montre en direct ce « slide vivant », lisible du fond de la salle.</p>
+
+      <ol class="chaine">
+        <li><b>Filmer</b>Webcam Logitech BRIO, en 1080p ou en 4K.</li>
+        <li><b>Redresser</b>Correction de perspective à partir des 4 coins du tableau, puis suppression des reflets et des ombres.</li>
+        <li><b>Attendre</b>Lecture seulement quand plus rien ne bouge et que personne ne masque le tableau.</li>
+        <li><b>Lire</b>Une IA de vision transcrit l'écriture en Markdown et en LaTeX.</li>
+        <li><b>Vérifier</b>Une IA signale les erreurs de calcul, avec explication et correction.</li>
+        <li><b>Projeter</b>Une page web plein écran, mise en forme avec KaTeX, se met à jour toute seule.</li>
+      </ol>
+
+      <figure>
+        <img src="demo-tableau.jpg" alt="Démonstration : au tableau, écrit à la main, 2+3=5 et 2+2=6. L'écran projeté affiche ces deux égalités en LaTeX, et un panneau « À vérifier » signale que 2+2=6 est faux et propose 2+2=4.">
+        <figcaption>Premier essai réel : l'écriture du tableau (en bas à droite) est retranscrite,
+          et l'erreur volontaire 2 + 2 = 6 est signalée avec sa correction.</figcaption>
+      </figure>
+
+      <h3>Les consignes « @ »</h3>
+      <p>Une ligne qui commence par <code>@</code> devient une consigne pour l'IA. Par exemple, sous un système d'équations,
+        l'enseignant écrit <code>@ Résous le système</code> : la réponse détaillée apparaît dans un encadré, sous la consigne.
+        Le tableau devient un dialogue entre la main et la machine.</p>
+
+      <h3>Une IA locale et sobre</h3>
+      <p>Tout tourne sur un ordinateur portable (RTX 3080 Ti, 16 Go de mémoire graphique) grâce à <strong>LM Studio</strong>
+        et à des modèles ouverts comme Ministral 3 14B ou Gemma 4. Rien ne quitte la salle, et le système fonctionne sans abonnement.
+        L'API Claude reste possible en option.</p>
+
+      <h3>Interface pensée pour la classe</h3>
+      <ul class="liste">
+        <li><code>C</code> : afficher ou masquer les corrections. L'enseignant choisit quand révéler l'erreur.</li>
+        <li><code>E</code> : effacer et recommencer. <code>Espace</code> : relire le tableau tout de suite.</li>
+        <li><code>T</code> : thème clair ou sombre. <code>P</code> : aperçu de la caméra. <code>+</code> / <code>−</code> : taille du texte.</li>
+      </ul>
+
+      <h3>Essayer</h3>
+<pre><code>python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+python calibrate.py --camera 4          # cliquer les 4 coins du tableau
+python app.py --modele-vision &lt;modèle LM Studio&gt; --modele-correction ""
+# puis ouvrir http://localhost:8000 sur le vidéoprojecteur</code></pre>
+      <p>Stack : Python, OpenCV, FastAPI, LM Studio (API compatible OpenAI), KaTeX, Marked.</p>
+    </section>
+
+    <!-- 5. Problématiques -->
+    <section id="problematiques">
+      <p class="chapitre">Chapitre 5</p>
+      <h2>Les problématiques à traiter</h2>
+      <p>Le prototype fonctionne. Les vraies questions commencent : techniques, pédagogiques et éthiques.</p>
+
+      <div class="problemes">
+        <article class="probleme">
+          <p class="num">01 · Captation</p>
+          <h3>Voir le tableau comme un élève</h3>
+          <p>Reflets des néons, perspective, éclairage changeant, enseignant devant le tableau.</p>
+          <p class="question">Comment savoir quand le tableau est « lisible » et quand il faut attendre ?</p>
+        </article>
+        <article class="probleme">
+          <p class="num">02 · Lecture</p>
+          <h3>Du manuscrit au LaTeX</h3>
+          <p>Indices, exposants, fractions, ratures, flèches, schémas : l'écriture à main levée est ambiguë.</p>
+          <p class="question">Quelle fiabilité, et que faire quand l'IA hésite ?</p>
+        </article>
+        <article class="probleme">
+          <p class="num">03 · Fidélité</p>
+          <h3>Transcrire sans trahir</h3>
+          <p>L'IA doit recopier l'erreur telle qu'elle est écrite, sans « lisser » le raisonnement de l'enseignant.</p>
+          <p class="question">Comment séparer strictement transcription et correction ?</p>
+        </article>
+        <article class="probleme">
+          <p class="num">04 · Correction</p>
+          <h3>Erreur ou raisonnement inachevé ?</h3>
+          <p>Une fausse alerte projetée devant la classe décrédibilise l'enseignant. Une erreur ratée fait perdre la confiance.</p>
+          <p class="question">Comment vérifier le vérificateur ? Par exemple avec du calcul formel, comme Lean a vérifié Riemann.</p>
+        </article>
+        <article class="probleme">
+          <p class="num">05 · Pédagogie</p>
+          <h3>Aider sans court-circuiter</h3>
+          <p>Si l'IA donne la réponse, l'élève a-t-il encore besoin de chercher ? Le danger est celui d'une preuve que personne ne comprend.</p>
+          <p class="question">Quand montrer la correction, et faut-il montrer les étapes plutôt que le résultat ?</p>
+        </article>
+        <article class="probleme">
+          <p class="num">06 · Direct</p>
+          <h3>Latence et stabilité</h3>
+          <p>Entre 4 et 12 secondes par lecture aujourd'hui. L'affichage ne doit ni clignoter ni réécrire ce qui n'a pas changé.</p>
+          <p class="question">Peut-on suivre le rythme de la main ?</p>
+        </article>
+        <article class="probleme">
+          <p class="num">07 · Sobriété</p>
+          <h3>Local ou cloud ?</h3>
+          <p>Une IA locale protège la classe et ne coûte rien à l'usage, mais elle est limitée par la mémoire graphique.
+            Le cloud est plus puissant, mais plus dépendant.</p>
+          <p class="question">Quel modèle, pour quelle salle, avec quelle énergie ?</p>
+        </article>
+        <article class="probleme">
+          <p class="num">08 · Au-delà</p>
+          <h3>Mémoire du cours et accessibilité</h3>
+          <p>Le LaTeX permet d'archiver le cours, de l'exporter en PDF pour les élèves absents, et de l'agrandir pour les élèves malvoyants.</p>
+          <p class="question">Comment le tableau éphémère devient-il un support durable et inclusif ?</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sources -->
+    <section class="sources" id="sources">
+      <p class="chapitre">Pour aller plus loin</p>
+      <h2>Sources</h2>
+      <ol>
+        <li><a href="https://www.techno-science.net/fr/actualites/ia-preuve-hypothese-riemann-lean-29823">Techno-Science : une IA résout l'hypothèse de Riemann</a></li>
+        <li><a href="https://fr.euronews.com/2026/11/23/lia-claude-danthropic-aide-a-resoudre-lhypothese-de-riemann-un-probleme-vieux-de-167-ans">Euronews : l'IA Claude d'Anthropic aide à résoudre l'hypothèse de Riemann</a></li>
+        <li><a href="https://hyper.ai/fr/stories/23c68a75682cf501d3d1acfe06ec686a">HyperAI : preuve de Riemann par Claude validée indépendamment</a></li>
+        <li><a href="https://spectrum.ieee.org/riemann-ai-proof">IEEE Spectrum : qu'est-ce qu'une preuve ?</a></li>
+        <li><a href="https://techspot.com/news/114663-math-biggest-open-problem-may-have-fallen-ai.html">TechSpot : le plus grand problème ouvert des maths est peut-être tombé</a></li>
+        <li><a href="https://quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019">Quanta Magazine : l'IA démontre la quasi-hypothèse de Riemann</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Hagoromo_Fulltouch_Chalk">Wikipédia : Hagoromo Fulltouch Chalk</a></li>
+        <li><a href="https://macleans.ca/society/chalk-and-awe-why-scientists-are-going-wild-over-a-cult-chalk/">Maclean's : la craie culte des mathématiciens</a></li>
+        <li><a href="https://nzherald.co.nz/world/a-ride-on-the-assembly-line-with-the-worlds-most-famous-chalk/P2QCVJ3WA5C2C7XPVATRPCOGQA">NZ Herald : dans l'usine de la craie la plus célèbre du monde</a></li>
+      </ol>
+    </section>
   </main>
 
   <footer>
-    <strong>Maison Turing d'Or</strong> · Master Produits et Services Multimédia · UFR STGI
-    · <a href="../index.html">← Toutes les maisons</a>
+    <strong>Maison Turing d'Or</strong> · Hackathon PSM 2026 · <a href="../index.html">← Toutes les maisons</a>
   </footer>
+
+  <script>
+    // Rend les formules marquées data-tex avec KaTeX (si le CDN est indisponible, le texte LaTeX brut s'affiche)
+    window.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("[data-tex]").forEach((el) => {
+        const tex = el.getAttribute("data-tex");
+        try { katex.render(tex, el, { displayMode: true, throwOnError: false }); }
+        catch (e) { el.textContent = tex; }
+      });
+    });
+  </script>
 </body>
 </html>
