@@ -1,176 +1,118 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hackathon PSM – Master Produits et Services Multimédia</title>
-<meta name="description" content="Hackathon du Master PSM, UFR STGI Montbéliard. Lundi 14 décembre 2026, 8 h – 18 h. 4 salles, 4 dispositifs, 1 séance finale.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --rouge: #A51C30;
-    --rouge-fonce: #7E1424;
-    --vert: #8CB22D;
-    --vert-fonce: #5E7A17;
-    --encre: #1D1A1B;
-    --gris: #5F5A5C;
-    --fond: #FFFFFF;
-    --trait: #E6E1E2;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: "Archivo", system-ui, sans-serif;
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    color: var(--encre);
-    background: var(--fond);
-  }
-  a { color: var(--rouge); }
-  a:focus-visible { outline: 3px solid var(--vert); outline-offset: 3px; }
-  .wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hackathon PSM 2026 – Master Produits et Services Multimédia</title>
+  <meta name="description" content="Hackathon du Master PSM, UFR STGI Montbéliard. Lundi 14 décembre 2026, 8 h – 18 h. 4 salles, 4 dispositifs, 1 séance finale.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital@1&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fond-page: #161616;
+      --fond-bloc: #202020;
+      --trait: #333;
+      --texte: #ffffff;
+      --gris: #b8b3b4;
+      --or: #e2b33c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", system-ui, sans-serif; background: var(--fond-page); color: var(--texte); line-height: 1.6; }
+    a { color: var(--or); }
+    a:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+    .wrap { width: min(100% - 3rem, 1100px); margin-inline: auto; }
 
-  /* En-tête */
-  .haut { background: var(--rouge); color: #fff; }
-  .haut .wrap { padding: 1.25rem 0; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .95rem; }
-  .haut strong { font-weight: 700; }
+    /* Titre */
+    .hero { text-align: center; padding: 4rem 0 2.5rem; }
+    .surtitre { color: var(--or); letter-spacing: .3em; font-size: .8rem; font-weight: 600; text-transform: uppercase; }
+    h1 { font-family: "Cinzel", serif; font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1.05; margin: 1rem 0; }
+    .filet { width: 60px; height: 2px; background: var(--or); margin: 1.25rem auto; }
+    .accroche { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.4rem; color: var(--gris); }
+    .quand { margin-top: 1.5rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .9rem; }
+    .quand span { color: var(--gris); font-weight: 400; }
 
-  /* Hero */
-  .hero { background: var(--rouge); color: #fff; padding: 3rem 0 0; overflow: hidden; }
-  .hero h1 {
-    margin: 0;
-    font-weight: 900;
-    font-stretch: 62%;
-    font-variation-settings: "wdth" 62;
-    text-transform: uppercase;
-    font-size: clamp(3.2rem, 12.5vw, 10.5rem);
-    line-height: .85;
-    letter-spacing: -0.01em;
-  }
-  .hero .sous-titre {
-    margin: 1rem 0 0;
-    font-size: clamp(1.25rem, 2.6vw, 1.75rem);
-    font-weight: 600;
-  }
-  .hero .accroche {
-    margin: .25rem 0 2.5rem;
-    font-size: clamp(1.1rem, 2vw, 1.35rem);
-    opacity: .9;
-  }
-  .bandeau {
-    background: var(--vert);
-    color: var(--encre);
-  }
-  .bandeau .wrap {
-    display: flex; flex-wrap: wrap; gap: .5rem 3rem; align-items: baseline;
-    padding: 1.25rem 0;
-  }
-  .bandeau .date {
-    font-weight: 900; font-variation-settings: "wdth" 75;
-    font-size: clamp(1.6rem, 3.5vw, 2.4rem); line-height: 1.1;
-  }
-  .bandeau .lieu { font-weight: 600; font-size: 1.15rem; }
+    /* Sections */
+    section { padding: 3rem 0; }
+    h2 { font-family: "Cinzel", serif; font-size: clamp(1.6rem, 4vw, 2.2rem); text-align: center; margin-bottom: 2rem; }
 
-  /* Sections */
-  section { padding: 4.5rem 0; }
-  h2 {
-    margin: 0 0 2rem;
-    font-weight: 800; font-variation-settings: "wdth" 80;
-    font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.05;
-    color: var(--rouge);
-  }
+    /* Les 4 maisons */
+    .grille { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
+    .carte { height: 100%; display: flex; flex-direction: column; align-items: center; gap: .75rem;
+             background: var(--fond); border-top: 5px solid var(--accent); border-radius: 6px;
+             padding: 2rem 1.25rem; text-align: center; text-decoration: none; color: #fff; transition: transform .2s; }
+    .carte:hover { transform: translateY(-4px); }
+    .num { color: var(--accent); font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; font-weight: 600; }
+    .nom { font-family: "Cinzel", serif; font-size: 1.7rem; line-height: 1.1; }
+    .theme { color: var(--accent); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+    .desc { font-size: .92rem; opacity: .85; flex: 1; }
+    .devise { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.1rem; opacity: .8; }
 
-  /* Thématiques : 4 salles, 4 dispositifs */
-  .themes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 3rem; }
-  .themes li {
-    display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem;
-    padding: 1.75rem 0; border-top: 2px solid var(--encre);
-  }
-  .themes .num {
-    font-weight: 900; font-variation-settings: "wdth" 62;
-    font-size: 3.5rem; line-height: .9; color: var(--vert);
-  }
-  .themes h3 { margin: 0 0 .35rem; font-size: 1.35rem; font-weight: 700; line-height: 1.25; }
-  .themes p { margin: 0; color: var(--gris); max-width: 42ch; }
-  @media (max-width: 720px) { .themes { grid-template-columns: 1fr; } }
+    /* Séance finale */
+    .finale { background: var(--fond-bloc); border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait); text-align: center; }
+    .finale p { font-size: clamp(1.15rem, 2.2vw, 1.4rem); max-width: 40ch; margin: 0 auto; }
+    .finale .chiffre { color: var(--or); font-weight: 600; }
 
-  /* Séance finale */
-  .finale { background: #F7F4F4; }
-  .finale .wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: center; }
-  .finale h2 { margin: 0; }
-  .finale p { margin: 0; font-size: clamp(1.2rem, 2.2vw, 1.5rem); line-height: 1.45; max-width: 36ch; }
-  .finale .chiffre { color: var(--rouge); font-weight: 800; }
-  @media (max-width: 720px) { .finale .wrap { grid-template-columns: 1fr; gap: 1rem; } }
+    /* Infos pratiques */
+    .infos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .infos > div { background: var(--fond-bloc); border-left: 4px solid var(--or); border-radius: 6px; padding: 1.25rem 1.5rem; }
+    .infos dt { font-family: "Cinzel", serif; color: var(--or); font-size: 1.1rem; margin-bottom: .4rem; }
+    .infos dd { color: var(--gris); }
+    @media (max-width: 720px) { .infos { grid-template-columns: 1fr; } }
 
-  /* Infos pratiques */
-  .infos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 0; }
-  .infos dt { font-weight: 700; color: var(--vert-fonce); margin-bottom: .35rem; }
-  .infos dd { margin: 0; }
-  @media (max-width: 720px) { .infos { grid-template-columns: 1fr; } }
-
-  /* Pied de page */
-  footer { border-top: 6px solid var(--rouge); padding: 2rem 0; font-size: .95rem; color: var(--gris); }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
-  footer strong { color: var(--encre); }
-</style>
+  </style>
 </head>
 <body>
-
-<header class="haut">
-  <div class="wrap">
-    <span><strong>Master PSM</strong>, UFR STGI Montbéliard</span>
-    <span>Université Marie et Louis Pasteur</span>
-  </div>
-</header>
 
 <main>
   <div class="hero">
     <div class="wrap">
-      <h1>Hackathon</h1>
-      <p class="sous-titre">Produits et Services Multimédia</p>
+      <p class="surtitre">Produits et Services Multimédia</p>
+      <h1>Hackathon PSM 2026</h1>
+      <div class="filet"></div>
       <p class="accroche">4 salles, 4 dispositifs, 1 séance finale.</p>
-    </div>
-    <div class="bandeau">
-      <div class="wrap">
-        <span class="date">Lundi 14 décembre 2026, <span style="white-space:nowrap">8&nbsp;h – 18&nbsp;h</span></span>
-        <span class="lieu">UFR STGI, bâtiment C</span>
-      </div>
+      <p class="quand">Lundi 14 décembre 2026, <span style="white-space:nowrap">8&nbsp;h – 18&nbsp;h</span> <span>· UFR STGI, bâtiment C</span></p>
     </div>
   </div>
 
-  <section aria-labelledby="t-themes">
+  <section aria-labelledby="t-maisons">
     <div class="wrap">
-      <h2 id="t-themes">Les 4 thématiques</h2>
-      <ul class="themes">
+      <h2 id="t-maisons">Les 4 maisons</h2>
+      <ul class="grille">
         <li>
-          <span class="num" aria-hidden="true">1</span>
-          <div>
-            <h3>Expériences interactives</h3>
-            <p>Concevoir des dispositifs où l'utilisateur agit et ressent : réalité virtuelle ou augmentée, objets interactifs, jeux sérieux.</p>
-          </div>
+          <a class="carte" href="virtus-realitus/index.html" style="--fond:#1b2a5c;--accent:#7fb2ff">
+            <span class="num" aria-hidden="true">Salle 1</span>
+            <span class="nom">Virtus<br>Realitus</span>
+            <span class="theme">Expériences interactives</span>
+            <span class="desc">Concevoir des dispositifs où l'utilisateur agit et ressent : réalité virtuelle ou augmentée, objets interactifs, jeux sérieux.</span>
+            <span class="devise">« Ultra realitatem »</span>
+          </a>
         </li>
         <li>
-          <span class="num" aria-hidden="true">2</span>
-          <div>
-            <h3>Conception d'interfaces</h3>
-            <p>Rendre un service utile, utilisable et accessible : UX/UI, accessibilité, éco-conception.</p>
-          </div>
+          <a class="carte" href="serd-ux/index.html" style="--fond:#2f4410;--accent:#b5d65a">
+            <span class="num" aria-hidden="true">Salle 2</span>
+            <span class="nom">Serd'UX</span>
+            <span class="theme">Conception d'interfaces</span>
+            <span class="desc">Rendre un service utile, utilisable et accessible : UX/UI, accessibilité, éco-conception.</span>
+            <span class="devise">« Forma sequitur usum »</span>
+          </a>
         </li>
         <li>
-          <span class="num" aria-hidden="true">3</span>
-          <div>
-            <h3>Génération de contenus</h3>
-            <p>Produire texte, image, son et vidéo avec des outils génératifs, de façon responsable.</p>
-          </div>
+          <a class="carte" href="turing-d-or/index.html" style="--fond:#2a2116;--accent:#e2b33c">
+            <span class="num" aria-hidden="true">Salle 3</span>
+            <span class="nom">Turing<br>d'Or</span>
+            <span class="theme">Génération de contenus</span>
+            <span class="desc">Produire texte, image, son et vidéo avec des outils génératifs, de façon responsable.</span>
+            <span class="devise">« Ex datis, creatio »</span>
+          </a>
         </li>
         <li>
-          <span class="num" aria-hidden="true">4</span>
-          <div>
-            <h3>Médiation culturelle augmentée</h3>
-            <p>Enrichir la relation entre un public et un patrimoine, un lieu ou une œuvre.</p>
-          </div>
+          <a class="carte" href="lumos-culturae/index.html" style="--fond:#7e1424;--accent:#f6d48b">
+            <span class="num" aria-hidden="true">Salle 4</span>
+            <span class="nom">Lumos<br>Culturae</span>
+            <span class="theme">Médiation culturelle augmentée</span>
+            <span class="desc">Enrichir la relation entre un public et un patrimoine, un lieu ou une œuvre.</span>
+            <span class="devise">« Lux in operibus »</span>
+          </a>
         </li>
       </ul>
     </div>
@@ -204,13 +146,6 @@
     </div>
   </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span><strong>Master PSM</strong>, UFR STGI, Université Marie et Louis Pasteur</span>
-    <span>Partenaire : Pays de Montbéliard Agglomération</span>
-  </div>
-</footer>
 
 </body>
 </html>
