@@ -3,37 +3,138 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maison Virtus Realitus – Hackathon PSM 2026</title>
+  <title>Maison Virtus Realitus – Opus Cubus – Hackathon PSM 2026</title>
+  <meta name="description" content="Maison Virtus Realitus, Hackathon PSM 2026 : deux casques Meta Quest 3 en passthrough construisent ensemble, cube par cube, une œuvre virtuelle posée sur le vrai mur d'une salle de cours.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital@1&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <style>
     /* Couleurs de la maison Virtus Realitus */
     :root {
-      --fond: #1b2a5c;      /* couleur principale (fond de l'affiche) */
-      --fond-clair: #26386f; /* nuance pour les blocs */
-      --accent: #7fb2ff;    /* couleur d'accent (sous-titre, filets) */
+      --fond: #1b2a5c;        /* couleur principale (fond de l'affiche) */
+      --fond-clair: #26386f;  /* nuance pour les blocs */
+      --fond-sombre: #131f47; /* encarts dans les blocs */
+      --accent: #7fb2ff;      /* couleur d'accent */
       --texte: #ffffff;
+      --doux: #d3def7;        /* texte courant */
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: "Inter", system-ui, sans-serif;
       background: var(--fond);
       color: var(--texte);
+      line-height: 1.65;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
-    header { border-top: 6px solid var(--accent); text-align: center; padding: 4rem 1.5rem 3rem; }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    /* En-tête */
+    header { border-top: 6px solid var(--accent); text-align: center; padding: 4rem 1.5rem 2.5rem; }
     .surtitre { color: var(--accent); letter-spacing: .3em; font-size: .8rem; font-weight: 600; text-transform: uppercase; }
     h1 { font-family: "Cinzel", serif; font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.05; margin: 1.5rem 0; }
     .filet { width: 60px; height: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
     .theme { color: var(--accent); letter-spacing: .15em; font-weight: 600; text-transform: uppercase; }
     .devise { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.3rem; opacity: .85; margin-top: .6rem; }
-    main { flex: 1; max-width: 900px; width: 100%; margin: 0 auto; padding: 0 1.5rem 3rem; }
-    section { background: var(--fond-clair); border-left: 4px solid var(--accent); border-radius: 6px; padding: 1.5rem; margin-bottom: 1.5rem; }
-    h2 { font-family: "Cinzel", serif; color: var(--accent); margin-bottom: .6rem; }
-    footer { background: #fff; color: #222; padding: 1rem 1.5rem; font-size: .85rem; }
-    footer a { color: var(--fond); }
+    .projet-titre { font-family: "Cinzel", serif; font-size: clamp(1.6rem, 4.5vw, 2.3rem); margin-top: 2.6rem; }
+    .projet-accroche { max-width: 640px; margin: .7rem auto 0; color: var(--doux); }
+
+    /* Sommaire */
+    nav.sommaire { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; max-width: 920px; margin: 0 auto 2.5rem; padding: 0 1.5rem; }
+    nav.sommaire a { color: var(--doux); text-decoration: none; border: 1px solid rgba(127,178,255,.45); border-radius: 999px; padding: .3rem .9rem; font-size: .85rem; }
+    nav.sommaire a:hover { background: var(--fond-clair); color: var(--texte); }
+
+    main { flex: 1; max-width: 920px; width: 100%; margin: 0 auto; padding: 0 1.5rem 3rem; }
+    section { background: var(--fond-clair); border-left: 4px solid var(--accent); border-radius: 6px; padding: 1.75rem 1.75rem 1.5rem; margin-bottom: 1.75rem; }
+    .chapitre { color: var(--accent); font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; font-weight: 600; }
+    h2 { font-family: "Cinzel", serif; color: var(--accent); font-size: 1.55rem; line-height: 1.25; margin: .2rem 0 1rem; }
+    h3 { font-family: "Cinzel", serif; color: var(--texte); font-size: 1.1rem; margin: 1.4rem 0 .4rem; }
+    p, li { color: var(--doux); }
+    p + p { margin-top: .9rem; }
+    strong { color: var(--texte); }
+    ul.liste { margin: .6rem 0 0 1.2rem; }
+    ul.liste li + li { margin-top: .35rem; }
+    code { background: var(--fond-sombre); color: var(--accent); border-radius: 4px; padding: .05rem .35rem; font-size: .88em; }
+    pre { background: var(--fond-sombre); border-radius: 6px; padding: 1rem; overflow-x: auto; margin: .8rem 0; }
+    pre code { background: none; padding: 0; color: #e6eeff; font-size: .85rem; }
+
+    /* Citation */
+    blockquote { border-left: 2px solid var(--accent); margin: 1.1rem 0; padding: .2rem 0 .2rem 1rem; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.25rem; color: var(--texte); }
+
+    /* Chiffres clés */
+    .chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: .9rem; margin: 1.3rem 0 .4rem; }
+    .chiffres div { background: var(--fond-sombre); border-radius: 6px; padding: 1rem; text-align: center; }
+    .chiffres b { display: block; font-family: "Cinzel", serif; color: var(--accent); font-size: 1.45rem; line-height: 1.2; }
+    .chiffres span { font-size: .82rem; color: var(--doux); }
+
+    /* Cartes (gestes, modes, rôles) */
+    .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .8rem; margin-top: 1rem; }
+    .carte { background: var(--fond-sombre); border-radius: 6px; padding: .9rem 1rem; border-top: 3px solid var(--c, var(--accent)); }
+    .carte .pic { font-size: 1.3rem; color: var(--c, var(--accent)); line-height: 1; }
+    .carte b { display: block; color: var(--texte); margin: .35rem 0 .2rem; }
+    .carte span { font-size: .86rem; }
+
+    /* Schéma */
+    figure { margin: 1.3rem 0 .4rem; }
+    figure svg { width: 100%; height: auto; display: block; background: var(--fond-sombre); border-radius: 6px; }
+    figcaption { font-size: .82rem; color: var(--doux); opacity: .85; margin-top: .5rem; text-align: center; }
+
+    /* Chaîne technique */
+    ol.chaine { list-style: none; counter-reset: c; margin-top: 1rem; }
+    ol.chaine li { counter-increment: c; position: relative; padding: .1rem 0 .9rem 2.6rem; }
+    ol.chaine li::before { content: counter(c); position: absolute; left: 0; top: 0; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent); color: var(--fond); font-weight: 700; font-size: .9rem; display: grid; place-items: center; }
+    ol.chaine b { display: block; color: var(--texte); margin-bottom: .15rem; }
+
+    /* Comparatif */
+    .tableau { overflow-x: auto; }
+    table.compare { width: 100%; min-width: 560px; border-collapse: collapse; margin: 1rem 0; font-size: .9rem; }
+    table.compare th, table.compare td { padding: .55rem .7rem; border-bottom: 1px solid rgba(127,178,255,.25); text-align: left; vertical-align: top; }
+    table.compare th { color: var(--accent); font-family: "Cinzel", serif; font-weight: 600; }
+    table.compare td:first-child { color: var(--texte); font-weight: 600; white-space: nowrap; }
+
+    table.compare.simple { min-width: 0; }
+    table.compare.simple td:first-child { white-space: normal; width: 34%; }
+
+    /* Étapes de réalisation */
+    .etapes { display: grid; gap: 1rem; margin-top: 1.2rem; }
+    .etape { background: var(--fond-sombre); border-radius: 6px; padding: 1.1rem 1.2rem; }
+    .etape .tete { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; }
+    .etape .n { font-family: "Cinzel", serif; color: var(--accent); font-size: 1.5rem; line-height: 1; }
+    .etape h3 { margin: 0; font-size: 1.05rem; }
+    .etape .quand { margin-left: auto; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--fond); background: var(--accent); border-radius: 999px; padding: .1rem .6rem; font-weight: 600; }
+    .etape ul { margin: .6rem 0 0 1.2rem; font-size: .92rem; }
+    .etape ul li + li { margin-top: .25rem; }
+    .etape .outils { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .7rem; }
+    .etape .outils span { font-size: .78rem; border: 1px solid rgba(127,178,255,.45); border-radius: 999px; padding: .1rem .55rem; color: var(--doux); }
+    .etape .fini { margin-top: .7rem; font-size: .9rem; color: var(--texte); }
+    .etape .fini::before { content: "✓ "; color: #6fe0b8; font-weight: 700; }
+
+    /* Problématiques */
+    .problemes { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .probleme { background: var(--fond-sombre); border-radius: 6px; padding: 1.1rem 1.2rem; }
+    .probleme .num { font-family: "Cinzel", serif; color: var(--accent); font-size: .85rem; letter-spacing: .1em; }
+    .probleme h3 { margin: .2rem 0 .45rem; font-size: 1.05rem; }
+    .probleme p { font-size: .92rem; }
+    .probleme .question { margin-top: .6rem; color: var(--texte); font-style: italic; }
+
+    /* Déroulé */
+    .deroule { margin-top: 1rem; }
+    .deroule div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid rgba(127,178,255,.2); }
+    .deroule div:last-child { border-bottom: 0; }
+    .deroule b { color: var(--accent); font-family: "Cinzel", serif; }
+
+    .sources ol { margin: .6rem 0 0 1.3rem; font-size: .85rem; }
+    .sources li + li { margin-top: .3rem; }
+
+    footer { background: var(--fond-clair); border-top: 2px solid var(--accent); color: var(--doux); padding: 1rem 1.5rem; font-size: .85rem; text-align: center; }
+    footer a { color: var(--accent); }
+
+    @media (max-width: 560px) {
+      section { padding: 1.3rem 1.1rem 1.1rem; }
+      .deroule div { grid-template-columns: 1fr; gap: .1rem; }
+    }
   </style>
 </head>
 <body>
@@ -43,20 +144,766 @@
     <div class="filet"></div>
     <p class="theme">Expériences interactives</p>
     <p class="devise">« Ultra realitatem »</p>
+
+    <p class="projet-titre">Opus Cubus</p>
+    <p class="projet-accroche">Deux casques Meta Quest 3 en passthrough, une grande salle de cours, et une œuvre en cubes
+      que l'on construit à deux, posée sur le vrai mur de la salle. Ce que l'un pose, l'autre le voit apparaître au même endroit.</p>
   </header>
 
+  <nav class="sommaire" aria-label="Sommaire">
+    <a href="#ensemble">1. Construire ensemble</a>
+    <a href="#salle">2. Une salle, deux casques</a>
+    <a href="#projet">3. Le projet</a>
+    <a href="#technique">4. Sous le capot</a>
+    <a href="#etapes">5. Étapes de réalisation</a>
+    <a href="#outils">6. La boîte à outils</a>
+    <a href="#problematiques">7. Problématiques</a>
+    <a href="#journee">8. Journée et livrables</a>
+  </nav>
+
   <main>
-    <!-- À compléter : présentation du projet -->
-    <section>
-      <h2>Le projet</h2>
-      <p>Description à venir…</p>
+
+    <!-- 1. Contexte -->
+    <section id="ensemble">
+      <p class="chapitre">Chapitre 1</p>
+      <h2>Construire ensemble, cube par cube</h2>
+      <p>Les fresques murales collectives, les mosaïques, les briques que l'on empile à plusieurs : créer à plusieurs mains
+        est une très vieille pratique. Le jeu vidéo lui a donné une forme nouvelle. Dans <strong>Minecraft</strong>, le monde
+        entier est fait de cubes, et des joueurs du monde entier y bâtissent ensemble des villes, des cathédrales
+        et des œuvres pixel par pixel. En 2017, l'expérience « r/place » de Reddit a montré la même chose à plat :
+        une immense toile partagée où chacun ne pouvait poser qu'un pixel à la fois, et d'où sont pourtant sorties
+        des fresques entières.</p>
+      <p>Ces œuvres ont un point commun : elles restent enfermées dans un écran. On construit ensemble, mais chacun
+        chez soi, devant son moniteur.</p>
+      <blockquote>Et si le mur de notre salle de cours devenait une toile, que l'on remplit à deux, côte à côte, cube par cube ?</blockquote>
+      <p>C'est ce que permet la réalité mixte : on garde la salle réelle sous les yeux, on voit son ou sa partenaire,
+        et l'œuvre virtuelle s'accroche au décor. On ne quitte pas le monde réel ; on <strong>construit dedans</strong>.</p>
     </section>
-    <!-- À compléter : équipe, démo, captures, etc. -->
+
+    <!-- 2. Technologie -->
+    <section id="salle">
+      <p class="chapitre">Chapitre 2</p>
+      <h2>Une salle, deux casques, un même repère</h2>
+      <p>Le Meta Quest 3 filme l'environnement et le restitue en couleur dans le casque : c'est le <strong>passthrough</strong>.
+        On voit la salle, les tables, l'autre joueur, et l'application ajoute ses cubes par-dessus.</p>
+      <p>Une fois la salle scannée, le casque connaît ses murs, son sol et ses tables. Les outils de Meta savent par exemple
+        trouver <strong>le plus grand mur dégagé</strong> de la pièce : il devient notre toile. Pour que les deux casques
+        voient les cubes exactement au même endroit, ils partagent une <strong>ancre spatiale</strong>, un repère commun
+        dans la salle. Les casques voisins se découvrent par Bluetooth et se calent sur ce repère sans réglage à la main.</p>
+      <p>Rester dans une seule salle simplifie beaucoup les choses : pas de couloir à traverser, pas de dérive sur de
+        longues distances, et une zone de jeu que l'on peut délimiter clairement devant le mur.</p>
+      <div class="chiffres">
+        <div><b>2</b><span>casques Quest 3 en passthrough</span></div>
+        <div><b>1</b><span>grande salle de cours du bâtiment</span></div>
+        <div><b>40 × 25</b><span>cases de 10 cm sur un mur de 4 m</span></div>
+        <div><b>1 000</b><span>cubes pour remplir la toile</span></div>
+      </div>
+    </section>
+
+    <!-- 3. Le projet -->
+    <section id="projet">
+      <p class="chapitre">Chapitre 3</p>
+      <h2>Le projet : Opus Cubus, l'œuvre à quatre mains</h2>
+      <p>L'équipe développe une application de réalité mixte pour deux casques Quest 3, dans une grande salle de cours
+        du bâtiment. Une grille invisible est posée sur le mur. Chaque joueur y place des cubes de couleur d'un simple
+        geste de la main, et voit en direct ceux de l'autre apparaître. Ensemble, ils construisent un mur, une fresque
+        en pixels ou une sculpture qui sort du mur, à la manière de Minecraft.</p>
+
+      <figure>
+        <svg viewBox="0 0 720 330" role="img" aria-label="À gauche, plan de la salle vu de dessus avec le mur-toile, la zone de construction, les deux casques, les tables et l'écran public. À droite, le mur vu de face avec une fresque en cubes en cours de construction.">
+          <g font-family="Inter, sans-serif" font-size="12" fill="#d3def7">
+            <text x="30" y="30" font-weight="600" fill="#7fb2ff">La salle, vue de dessus</text>
+            <text x="372" y="30" font-weight="600" fill="#7fb2ff">Le mur-toile, vu de face</text>
+          </g>
+          <!-- salle -->
+          <rect x="30" y="44" width="310" height="250" rx="4" fill="none" stroke="#7fb2ff" stroke-opacity=".5" stroke-width="2"/>
+          <line x1="70" y1="45" x2="300" y2="45" stroke="#7fb2ff" stroke-width="6"/>
+          <text x="185" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#7fb2ff">mur-toile</text>
+          <rect x="70" y="50" width="230" height="95" fill="#7fb2ff" fill-opacity=".08" stroke="#7fb2ff" stroke-opacity=".4" stroke-dasharray="4 4"/>
+          <text x="185" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#d3def7">zone de construction dégagée</text>
+          <rect x="64" y="40" width="12" height="12" transform="rotate(45 70 46)" fill="#ffd35c"/>
+          <!-- joueurs -->
+          <circle cx="140" cy="100" r="10" fill="#ffffff"/>
+          <circle cx="235" cy="100" r="10" fill="none" stroke="#ffffff" stroke-width="3"/>
+          <g font-family="Inter, sans-serif" font-size="11" fill="#ffffff"><text x="118" y="124">Joueur A</text><text x="213" y="124">Joueur B</text></g>
+          <!-- tables -->
+          <g fill="#7fb2ff" fill-opacity=".22">
+            <rect x="60" y="170" width="70" height="22" rx="3"/><rect x="150" y="170" width="70" height="22" rx="3"/><rect x="240" y="170" width="70" height="22" rx="3"/>
+            <rect x="60" y="212" width="70" height="22" rx="3"/><rect x="150" y="212" width="70" height="22" rx="3"/><rect x="240" y="212" width="70" height="22" rx="3"/>
+          </g>
+          <text x="185" y="258" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#d3def7">tables : le public</text>
+          <!-- écran public -->
+          <rect x="250" y="268" width="80" height="18" rx="3" fill="#6fe0b8" fill-opacity=".85"/>
+          <text x="290" y="281" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#131f47" font-weight="700">vue publique</text>
+          <!-- mur -->
+          <rect x="372.0" y="58.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="387.5" y="58.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="403.0" y="58.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="418.5" y="58.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="434.0" y="58.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="449.5" y="58.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="465.0" y="58.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="480.5" y="58.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="496.0" y="58.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="511.5" y="58.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="527.0" y="58.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="542.5" y="58.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="558.0" y="58.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="573.5" y="58.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="589.0" y="58.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="604.5" y="58.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="620.0" y="58.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="635.5" y="58.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="651.0" y="58.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="666.5" y="58.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="372.0" y="73.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="387.5" y="73.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="403.0" y="73.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="418.5" y="73.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="434.0" y="73.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="449.5" y="73.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="465.0" y="73.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="480.5" y="73.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="496.0" y="73.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="511.5" y="73.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="527.0" y="73.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="542.5" y="73.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="558.0" y="73.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="573.5" y="73.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="589.0" y="73.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="604.5" y="73.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="604.5" y="73.5" width="14.0" height="14.0" rx="1.5" fill="#ffd35c"/>
+            <rect x="620.0" y="73.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="635.5" y="73.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="651.0" y="73.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="666.5" y="73.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="372.0" y="89.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="387.5" y="89.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="403.0" y="89.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="418.5" y="89.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="434.0" y="89.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="449.5" y="89.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="465.0" y="89.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="480.5" y="89.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="496.0" y="89.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="511.5" y="89.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="527.0" y="89.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="542.5" y="89.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="558.0" y="89.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="573.5" y="89.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="573.5" y="89.0" width="14.0" height="14.0" rx="1.5" fill="#ffd35c"/>
+            <rect x="589.0" y="89.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="589.0" y="89.0" width="14.0" height="14.0" rx="1.5" fill="#ffd35c"/>
+            <rect x="604.5" y="89.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="604.5" y="89.0" width="14.0" height="14.0" rx="1.5" fill="#ffd35c"/>
+            <rect x="620.0" y="89.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="635.5" y="89.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="651.0" y="89.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="666.5" y="89.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="372.0" y="104.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="387.5" y="104.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="403.0" y="104.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="418.5" y="104.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="434.0" y="104.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="449.5" y="104.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="465.0" y="104.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="480.5" y="104.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="496.0" y="104.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="511.5" y="104.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="527.0" y="104.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="542.5" y="104.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="558.0" y="104.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="573.5" y="104.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="589.0" y="104.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="589.0" y="104.5" width="14.0" height="14.0" rx="1.5" fill="#ffd35c"/>
+            <rect x="604.5" y="104.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="620.0" y="104.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="635.5" y="104.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="651.0" y="104.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="666.5" y="104.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="372.0" y="120.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="387.5" y="120.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="403.0" y="120.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="418.5" y="120.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="434.0" y="120.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="449.5" y="120.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="465.0" y="120.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="480.5" y="120.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="496.0" y="120.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="511.5" y="120.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="527.0" y="120.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="542.5" y="120.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="558.0" y="120.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="573.5" y="120.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="589.0" y="120.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="589.0" y="120.0" width="14.0" height="14.0" rx="1.5" fill="#ffd35c"/>
+            <rect x="604.5" y="120.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="604.5" y="120.0" width="14.0" height="14.0" rx="1.5" fill="#ffd35c"/>
+            <rect x="620.0" y="120.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="635.5" y="120.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="651.0" y="120.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="666.5" y="120.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="372.0" y="135.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="387.5" y="135.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="403.0" y="135.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="418.5" y="135.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="434.0" y="135.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="449.5" y="135.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="465.0" y="135.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="465.0" y="135.5" width="14.0" height="14.0" rx="1.5" fill="#ffffff"/>
+            <rect x="480.5" y="135.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="496.0" y="135.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="511.5" y="135.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="527.0" y="135.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="542.5" y="135.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="558.0" y="135.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="573.5" y="135.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="589.0" y="135.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="604.5" y="135.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="620.0" y="135.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="635.5" y="135.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="651.0" y="135.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="666.5" y="135.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="372.0" y="151.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="387.5" y="151.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="403.0" y="151.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="418.5" y="151.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="434.0" y="151.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="449.5" y="151.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="449.5" y="151.0" width="14.0" height="14.0" rx="1.5" fill="#ffffff"/>
+            <rect x="465.0" y="151.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="465.0" y="151.0" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="480.5" y="151.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="480.5" y="151.0" width="14.0" height="14.0" rx="1.5" fill="#ffffff"/>
+            <rect x="496.0" y="151.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="511.5" y="151.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="527.0" y="151.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="542.5" y="151.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="558.0" y="151.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="573.5" y="151.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="589.0" y="151.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="589.0" y="151.0" width="14.0" height="14.0" rx="1.5" fill="#6fe0b8"/>
+            <rect x="604.5" y="151.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="620.0" y="151.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="635.5" y="151.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="651.0" y="151.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="666.5" y="151.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="372.0" y="166.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="387.5" y="166.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="403.0" y="166.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="418.5" y="166.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="434.0" y="166.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="434.0" y="166.5" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="449.5" y="166.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="449.5" y="166.5" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="465.0" y="166.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="465.0" y="166.5" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="480.5" y="166.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="480.5" y="166.5" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="496.0" y="166.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="496.0" y="166.5" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="511.5" y="166.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="527.0" y="166.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="542.5" y="166.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="558.0" y="166.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="573.5" y="166.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="573.5" y="166.5" width="14.0" height="14.0" rx="1.5" fill="#6fe0b8"/>
+            <rect x="589.0" y="166.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="589.0" y="166.5" width="14.0" height="14.0" rx="1.5" fill="#6fe0b8"/>
+            <rect x="604.5" y="166.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="604.5" y="166.5" width="14.0" height="14.0" rx="1.5" fill="#6fe0b8"/>
+            <rect x="620.0" y="166.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="635.5" y="166.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="651.0" y="166.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="666.5" y="166.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="372.0" y="182.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="387.5" y="182.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="403.0" y="182.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="418.5" y="182.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="418.5" y="182.0" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="434.0" y="182.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="434.0" y="182.0" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="449.5" y="182.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="449.5" y="182.0" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="465.0" y="182.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="465.0" y="182.0" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="480.5" y="182.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="480.5" y="182.0" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="496.0" y="182.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="496.0" y="182.0" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="511.5" y="182.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="511.5" y="182.0" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="527.0" y="182.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="542.5" y="182.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="558.0" y="182.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="558.0" y="182.0" width="14.0" height="14.0" rx="1.5" fill="#6fe0b8"/>
+            <rect x="573.5" y="182.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="573.5" y="182.0" width="14.0" height="14.0" rx="1.5" fill="#6fe0b8"/>
+            <rect x="589.0" y="182.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="589.0" y="182.0" width="14.0" height="14.0" rx="1.5" fill="#6fe0b8"/>
+            <rect x="604.5" y="182.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="604.5" y="182.0" width="14.0" height="14.0" rx="1.5" fill="#6fe0b8"/>
+            <rect x="620.0" y="182.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="620.0" y="182.0" width="14.0" height="14.0" rx="1.5" fill="#6fe0b8"/>
+            <rect x="635.5" y="182.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="651.0" y="182.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="666.5" y="182.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="372.0" y="197.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="387.5" y="197.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="403.0" y="197.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="403.0" y="197.5" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="418.5" y="197.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="418.5" y="197.5" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="434.0" y="197.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="434.0" y="197.5" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="449.5" y="197.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="449.5" y="197.5" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="465.0" y="197.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="465.0" y="197.5" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="480.5" y="197.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="480.5" y="197.5" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="496.0" y="197.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="496.0" y="197.5" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="511.5" y="197.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="511.5" y="197.5" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="527.0" y="197.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="527.0" y="197.5" width="14.0" height="14.0" rx="1.5" fill="#7fb2ff"/>
+            <rect x="542.5" y="197.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="542.5" y="197.5" width="14.0" height="14.0" rx="1.5" fill="#6fe0b8"/>
+            <rect x="558.0" y="197.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="558.0" y="197.5" width="14.0" height="14.0" rx="1.5" fill="#6fe0b8"/>
+            <rect x="573.5" y="197.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="573.5" y="197.5" width="14.0" height="14.0" rx="1.5" fill="#6fe0b8"/>
+            <rect x="589.0" y="197.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="589.0" y="197.5" width="14.0" height="14.0" rx="1.5" fill="#6fe0b8"/>
+            <rect x="604.5" y="197.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="604.5" y="197.5" width="14.0" height="14.0" rx="1.5" fill="#6fe0b8"/>
+            <rect x="620.0" y="197.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="620.0" y="197.5" width="14.0" height="14.0" rx="1.5" fill="#6fe0b8"/>
+            <rect x="635.5" y="197.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="635.5" y="197.5" width="14.0" height="14.0" rx="1.5" fill="#6fe0b8"/>
+            <rect x="651.0" y="197.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="666.5" y="197.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="372.0" y="213.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="372.0" y="213.0" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="387.5" y="213.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="387.5" y="213.0" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="403.0" y="213.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="403.0" y="213.0" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="418.5" y="213.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="418.5" y="213.0" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="434.0" y="213.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="434.0" y="213.0" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="449.5" y="213.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="449.5" y="213.0" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="465.0" y="213.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="465.0" y="213.0" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="480.5" y="213.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="480.5" y="213.0" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="496.0" y="213.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="496.0" y="213.0" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="511.5" y="213.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="511.5" y="213.0" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="527.0" y="213.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="527.0" y="213.0" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="542.5" y="213.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="542.5" y="213.0" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="558.0" y="213.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="558.0" y="213.0" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="573.5" y="213.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="573.5" y="213.0" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="589.0" y="213.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="589.0" y="213.0" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="604.5" y="213.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="604.5" y="213.0" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="620.0" y="213.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="620.0" y="213.0" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="635.5" y="213.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="635.5" y="213.0" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="651.0" y="213.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="651.0" y="213.0" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="666.5" y="213.0" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="666.5" y="213.0" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="372.0" y="228.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="372.0" y="228.5" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="387.5" y="228.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="387.5" y="228.5" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="403.0" y="228.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="403.0" y="228.5" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="418.5" y="228.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="418.5" y="228.5" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="434.0" y="228.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="434.0" y="228.5" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="449.5" y="228.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="449.5" y="228.5" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="465.0" y="228.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="465.0" y="228.5" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="480.5" y="228.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="480.5" y="228.5" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="496.0" y="228.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="496.0" y="228.5" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="511.5" y="228.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="511.5" y="228.5" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="527.0" y="228.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="527.0" y="228.5" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="542.5" y="228.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="542.5" y="228.5" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="558.0" y="228.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="558.0" y="228.5" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="573.5" y="228.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="573.5" y="228.5" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="589.0" y="228.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="589.0" y="228.5" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="604.5" y="228.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="604.5" y="228.5" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="620.0" y="228.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="620.0" y="228.5" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="635.5" y="228.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="635.5" y="228.5" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="651.0" y="228.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="651.0" y="228.5" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+            <rect x="666.5" y="228.5" width="14.0" height="14.0" rx="1.5" fill="none" stroke="#7fb2ff" stroke-opacity=".12"/>
+            <rect x="666.5" y="228.5" width="14.0" height="14.0" rx="1.5" fill="#ff8fa3"/>
+          <rect x="366" y="238.5" width="11" height="11" transform="rotate(45 371.5 244)" fill="#ffd35c"/>
+          <g font-family="Inter, sans-serif" font-size="11" fill="#d3def7">
+            <rect x="372" y="262" width="10" height="10" transform="rotate(45 377 267)" fill="#ffd35c"/><text x="390" y="271">ancre partagée = origine de la grille</text>
+            <text x="372" y="292">Chaque case : 10 cm. Le haut de la fresque est en cours de pose.</text>
+          </g>
+        </svg>
+        <figcaption>La zone de construction devant le mur, les deux joueurs, le public assis, et la fresque qui se construit sur la grille.</figcaption>
+      </figure>
+
+      <h3>Les gestes</h3>
+      <div class="cartes">
+        <div class="carte"><div class="pic">✦</div><b>Poser</b><span>On pince les doigts devant une case : le cube apparaît, aimanté à la grille.</span></div>
+        <div class="carte" style="--c:#ffd35c"><div class="pic">◐</div><b>Choisir la couleur</b><span>On tourne la paume vers soi : une palette s'ouvre au-dessus de la main.</span></div>
+        <div class="carte" style="--c:#ff8fa3"><div class="pic">✕</div><b>Effacer</b><span>Un pincement long sur un cube le retire. On peut annuler son dernier geste.</span></div>
+        <div class="carte" style="--c:#6fe0b8"><div class="pic">⌖</div><b>Viser de loin</b><span>Un rayon depuis la main pour atteindre le haut du mur sans monter sur une chaise.</span></div>
+      </div>
+
+      <h3>Trois façons de jouer</h3>
+      <div class="cartes">
+        <div class="carte"><b>La fresque</b><span>Une seule épaisseur de cubes sur le mur : un pixel art géant, par exemple le blason de la maison.</span></div>
+        <div class="carte"><b>La sculpture</b><span>Les cubes sortent du mur et s'empilent en volume : une arche, un personnage, une ville miniature.</span></div>
+        <div class="carte"><b>Le cadavre exquis</b><span>Chacun construit sa moitié sans voir celle de l'autre, puis on révèle l'œuvre entière d'un geste.</span></div>
+      </div>
+
+      <h3>Et le public ?</h3>
+      <p>Le public et le jury ne portent pas de casque. Une page web projetée dans la salle affiche l'œuvre en 3D,
+        mise à jour en temps réel, et chacun peut la faire tourner sur son téléphone grâce à un QR code. Comme chaque cube
+        est daté, la page sait aussi rejouer toute la construction en accéléré : un <strong>time-lapse</strong> d'une minute,
+        parfait pour le pitch. Enfin, l'œuvre peut être exportée en fichier 3D, pour la retravailler ou même l'imprimer
+        en 3D et l'apporter à la remise des prix.</p>
+    </section>
+
+    <!-- 4. Technique -->
+    <section id="technique">
+      <p class="chapitre">Chapitre 4</p>
+      <h2>Sous le capot</h2>
+      <ol class="chaine">
+        <li><b>Passthrough, mains et salle</b>Unity avec le Meta XR SDK et ses « Building Blocks » : passthrough, suivi des mains,
+          et le Mixed Reality Utility Kit (MRUK) pour lire le scan de la salle et trouver le mur-toile.</li>
+        <li><b>Un repère commun</b>Le bloc « Colocation » s'appuie sur les ancres partagées et la découverte des casques voisins.
+          L'ancre est posée dans le coin bas gauche du mur : c'est l'origine de la grille.</li>
+        <li><b>Le réseau</b>Les blocs multijoueurs de Meta fonctionnent avec Unity Netcode for GameObjects ou Photon Fusion.
+          Ils servent à voir la tête et les mains de l'autre joueur.</li>
+        <li><b>Un arbitre pour l'œuvre</b>Un ordinateur de la salle garde l'état de l'œuvre (Python, FastAPI, WebSocket).
+          Chaque geste devient un message ; le serveur tranche si deux joueurs visent la même case, puis renvoie le résultat
+          aux deux casques et à la page publique.</li>
+        <li><b>Un rendu léger</b>Les cubes d'une même couleur sont dessinés en une seule fois (instanciation) pour tenir
+          plusieurs milliers de cubes sans faire chuter la fluidité.</li>
+        <li><b>La vue publique et l'export</b>Une page three.js lit le même serveur, rejoue le time-lapse et exporte l'œuvre (glTF, ou STL pour l'impression 3D).</li>
+      </ol>
+
+      <h3>Un geste, en données</h3>
+<pre><code>{
+  "op": "poser",                 // poser ou effacer
+  "case": [12, 7, 0],            // colonne, ligne, profondeur (0 = contre le mur)
+  "couleur": "#7fb2ff",
+  "joueur": "A",
+  "t": "2026-12-15T14:03:27.412"
+}</code></pre>
+      <p>L'œuvre entière n'est qu'une liste de ces gestes. La rejouer dans l'ordre donne le time-lapse ; la rejouer
+        jusqu'à un instant donné permet de revenir en arrière.</p>
+
+      <h3>Unity ou WebXR ?</h3>
+      <p>Dans une seule salle, le chemin web devient crédible, à condition d'accepter un calage manuel des deux casques.</p>
+      <div class="tableau">
+        <table class="compare">
+          <tr><th></th><th>Unity + Meta XR SDK</th><th>WebXR (navigateur du Quest, three.js)</th></tr>
+          <tr><td>Installation</td><td>Application à compiler et installer sur chaque casque</td><td>Une simple page web en HTTPS</td></tr>
+          <tr><td>Repère commun</td><td>Ancre partagée automatique</td><td>Calage à la main : chaque joueur touche deux repères physiques (coins du mur)</td></tr>
+          <tr><td>Trouver le mur</td><td>Scan de la salle (MRUK)</td><td>Détection des plans, ou mur désigné à la main</td></tr>
+          <tr><td>Réseau</td><td>Blocs multijoueurs + serveur arbitre</td><td>Serveur arbitre en WebSocket uniquement</td></tr>
+          <tr><td>Pour la journée</td><td>Projet de départ préparé à l'avance indispensable</td><td>Bon plan B si la compilation Unity bloque</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Étapes -->
+    <section id="etapes">
+      <p class="chapitre">Chapitre 5</p>
+      <h2>Les étapes de réalisation</h2>
+      <p>Dix étapes, de la veille à la démonstration. Chacune se termine par un test simple : tant qu'il ne passe pas,
+        on ne passe pas à la suivante. L'étape 0 est à la charge des encadrants, avant l'arrivée des équipes.</p>
+
+      <div class="etapes">
+
+        <div class="etape">
+          <div class="tete"><span class="n">0</span><h3>Préparer les casques et la salle</h3><span class="quand">La veille</span></div>
+          <ul>
+            <li>Rattacher les casques à un compte développeur Meta membre d'une équipe vérifiée, puis activer le
+              <strong>mode développeur</strong> depuis l'application Meta Horizon sur téléphone.</li>
+            <li>Mettre à jour les deux casques et activer les <strong>services spatiaux améliorés</strong>
+              (Paramètres › Confidentialité et sécurité › Autorisations de l'appareil), nécessaires au partage d'ancres.</li>
+            <li>Scanner la salle sur chacun des deux casques (configuration de l'espace), mur-toile et tables compris.</li>
+            <li>Installer Unity sur les ordinateurs, compiler une première fois le projet de départ et l'installer sur les deux casques.</li>
+            <li>Brancher un routeur Wi-Fi dédié avec accès à Internet, et délimiter la zone de construction au sol avec du ruban adhésif.</li>
+          </ul>
+          <div class="outils"><span>Application Meta Horizon</span><span>Compte développeur Meta</span><span>Unity Hub</span><span>Routeur Wi-Fi</span><span>Ruban adhésif</span></div>
+          <p class="fini">Le projet de départ se lance sur les deux casques et affiche la salle en passthrough.</p>
+        </div>
+
+        <div class="etape">
+          <div class="tete"><span class="n">1</span><h3>Créer le projet Unity</h3><span class="quand">8 h</span></div>
+          <ul>
+            <li>Unity 6.1 ou plus récent, avec le module <em>Android Build Support</em> (OpenJDK, SDK et NDK Android).</li>
+            <li>Profil de compilation « Meta Quest », fournisseur XR <strong>OpenXR</strong> (l'ancien plugin Oculus XR est déprécié).</li>
+            <li>Importer le <strong>Meta XR All-in-One SDK</strong>, puis corriger les réglages proposés par l'outil de configuration du projet.</li>
+            <li>Partager le projet sur GitHub dès le départ, avec un fichier <code>.gitignore</code> pour Unity.</li>
+          </ul>
+          <div class="outils"><span>Unity 6.1+</span><span>Android Build Support</span><span>OpenXR</span><span>Meta XR All-in-One SDK</span><span>Git</span></div>
+          <p class="fini">Une scène vide compile et s'installe sur un casque en moins de 3 minutes.</p>
+        </div>
+
+        <div class="etape">
+          <div class="tete"><span class="n">2</span><h3>Passthrough et mains</h3><span class="quand">8 h 30</span></div>
+          <ul>
+            <li>Ajouter les Building Blocks <em>Camera Rig</em>, <em>Passthrough</em> et <em>Hand Tracking</em>.</li>
+            <li>Ajouter l'interaction par pincement et par rayon (Interaction SDK, inclus dans le All-in-One).</li>
+          </ul>
+          <div class="outils"><span>Building Blocks</span><span>Interaction SDK</span><span>Meta XR Simulator</span></div>
+          <p class="fini">On voit la salle, ses propres mains, et un rayon qui part de la main.</p>
+        </div>
+
+        <div class="etape">
+          <div class="tete"><span class="n">3</span><h3>Trouver le mur et poser la grille</h3><span class="quand">9 h 30</span></div>
+          <ul>
+            <li>Ajouter le Mixed Reality Utility Kit (MRUK) et charger le scan de la salle au démarrage.</li>
+            <li>Récupérer le plus grand mur dégagé et y afficher une grille de cases de 10 cm, discrète et semi-transparente.</li>
+          </ul>
+          <div class="outils"><span>MRUK</span><span>Scan de la salle</span></div>
+          <p class="fini">La grille épouse le vrai mur : on peut poser la main dessus et toucher une case.</p>
+        </div>
+
+        <div class="etape">
+          <div class="tete"><span class="n">4</span><h3>Poser des cubes, seul</h3><span class="quand">10 h 30</span></div>
+          <ul>
+            <li>Pincement : le cube apparaît dans la case visée, aimanté à la grille, avec un aperçu fantôme avant validation.</li>
+            <li>Palette de 8 couleurs sur la paume, gomme (pincement long) et pile d'annulation.</li>
+            <li>Dessiner les cubes par lots (instanciation GPU) plutôt qu'un objet Unity par cube.</li>
+          </ul>
+          <div class="outils"><span>C#</span><span>GPU instancing</span><span>Superposition de mesures du casque</span></div>
+          <p class="fini">200 cubes posés à la suite, sans erreur de case, et l'image reste fluide.</p>
+        </div>
+
+        <div class="etape">
+          <div class="tete"><span class="n">5</span><h3>Aligner les deux casques</h3><span class="quand">11 h 30</span></div>
+          <ul>
+            <li>Ajouter le Building Block <em>Colocation</em> avec l'option « Use Colocation Session » : les casques se découvrent par Bluetooth et partagent l'ancre.</li>
+            <li>Poser l'ancre dans le coin bas gauche du mur : elle devient l'origine de la grille sur les deux casques.</li>
+            <li>Placer un cube témoin sur le coin d'une vraie table et vérifier sa position dans chaque casque.</li>
+          </ul>
+          <div class="outils"><span>Shared Spatial Anchors</span><span>Colocation Discovery</span><span>Mètre ruban</span></div>
+          <p class="fini">Le cube témoin est au même endroit dans les deux casques, à 2 cm près.</p>
+        </div>
+
+        <div class="etape">
+          <div class="tete"><span class="n">6</span><h3>Synchroniser l'œuvre</h3><span class="quand">13 h 30</span></div>
+          <ul>
+            <li>Blocs multijoueurs (Unity Netcode ou Photon Fusion) pour voir la tête et les mains de l'autre joueur.</li>
+            <li>Serveur arbitre en Python (FastAPI et WebSocket) sur l'ordinateur de la salle : il reçoit chaque geste, tranche les conflits et renvoie l'état à tous.</li>
+            <li>Côté casque, un client WebSocket (par exemple NativeWebSocket) envoie et reçoit les messages JSON.</li>
+          </ul>
+          <div class="outils"><span>Netcode for GameObjects</span><span>ou Photon Fusion 2</span><span>Python 3</span><span>FastAPI</span><span>NativeWebSocket</span></div>
+          <p class="fini">Un cube posé par A apparaît chez B en moins d'une demi-seconde, et deux poses simultanées sur la même case n'en gardent qu'une.</p>
+        </div>
+
+        <div class="etape">
+          <div class="tete"><span class="n">7</span><h3>La vue publique</h3><span class="quand">15 h</span></div>
+          <ul>
+            <li>Une page web three.js connectée au même serveur : l'œuvre en 3D, que l'on peut faire tourner.</li>
+            <li>Le time-lapse, qui rejoue les gestes dans l'ordre, et un QR code pour ouvrir la page sur téléphone.</li>
+            <li>L'export en glTF et en STL, directement depuis la page.</li>
+          </ul>
+          <div class="outils"><span>three.js</span><span>InstancedMesh</span><span>GLTFExporter</span><span>STLExporter</span><span>QR code</span></div>
+          <p class="fini">L'œuvre s'affiche au vidéoprojecteur et sur un téléphone, et se met à jour en direct.</p>
+        </div>
+
+        <div class="etape">
+          <div class="tete"><span class="n">8</span><h3>Modes de jeu et règles</h3><span class="quand">16 h</span></div>
+          <ul>
+            <li>Choisir un mode à soigner : fresque, sculpture ou cadavre exquis (chaque casque masque la moitié de l'autre jusqu'à la révélation).</li>
+            <li>Fixer les règles de création : palette, thème, temps limité, modèle à reproduire.</li>
+          </ul>
+          <div class="outils"><span>Papier quadrillé</span><span>Modèle du blason</span></div>
+          <p class="fini">Deux personnes extérieures à l'équipe comprennent le jeu en moins d'une minute.</p>
+        </div>
+
+        <div class="etape">
+          <div class="tete"><span class="n">9</span><h3>Préparer la démonstration</h3><span class="quand">17 h</span></div>
+          <ul>
+            <li>Construire l'œuvre finale à deux, puis geler le code.</li>
+            <li>Diffuser la vue d'un casque sur un écran et enregistrer une vidéo d'une minute.</li>
+            <li>Exporter le time-lapse et le fichier STL (pour une impression 3D avant la remise des prix), puis répéter le pitch.</li>
+          </ul>
+          <div class="outils"><span>Meta Quest Developer Hub</span><span>Vidéoprojecteur</span><span>Logiciel de découpe 3D</span></div>
+          <p class="fini">Le pitch tient en 5 minutes, et la démonstration a un plan B en vidéo.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. Outils -->
+    <section id="outils">
+      <p class="chapitre">Chapitre 6</p>
+      <h2>La boîte à outils</h2>
+
+      <h3>Matériel</h3>
+      <div class="tableau">
+        <table class="compare simple">
+          <tr><td>2 Meta Quest 3</td><td>Chargés, avec leurs chargeurs, et si possible une batterie externe chacun : le passthrough vide vite la batterie.</td></tr>
+          <tr><td>2 câbles USB-C</td><td>Des câbles de <strong>données</strong> : un câble qui ne fait que charger ne permet pas d'installer l'application.</td></tr>
+          <tr><td>1 ou 2 ordinateurs</td><td>Windows ou macOS, assez puissants pour Unity ; l'un d'eux sert aussi de serveur pendant la démo.</td></tr>
+          <tr><td>1 routeur Wi-Fi</td><td>Dédié à la salle, avec accès à Internet : les services réseau multijoueurs passent par le cloud.</td></tr>
+          <tr><td>1 smartphone</td><td>Avec l'application Meta Horizon, pour le mode développeur et le jumelage des casques.</td></tr>
+          <tr><td>Vidéoprojecteur</td><td>Pour la vue publique et la diffusion de la vue d'un casque.</td></tr>
+          <tr><td>Petit matériel</td><td>Ruban adhésif de couleur pour la zone au sol, mètre ruban, multiprise, papier quadrillé pour dessiner les modèles.</td></tr>
+          <tr><td>En option</td><td>Une imprimante 3D pour imprimer l'œuvre exportée.</td></tr>
+        </table>
+      </div>
+
+      <h3>Logiciels</h3>
+      <div class="tableau">
+        <table class="compare simple">
+          <tr><td>Unity Hub et Unity 6.1+</td><td>Le moteur, avec le module Android Build Support.</td></tr>
+          <tr><td>Meta XR All-in-One SDK</td><td>Passthrough, mains, Building Blocks, MRUK, ancres partagées et blocs multijoueurs.</td></tr>
+          <tr><td>Unity Netcode ou Photon Fusion 2</td><td>Le réseau des blocs multijoueurs ; en choisir un seul pour toute l'équipe.</td></tr>
+          <tr><td>Meta Quest Developer Hub</td><td>Installer l'application par glisser-déposer, diffuser la vue du casque, faire des captures. Il est en cours de renommage en Meta VR Developer Hub.</td></tr>
+          <tr><td>Meta XR Simulator</td><td>Tester sans casque sur l'ordinateur (Windows, ou Mac à puce Apple) quand les deux casques sont occupés.</td></tr>
+          <tr><td>Python 3, FastAPI, Uvicorn</td><td>Le serveur arbitre et l'historique des gestes.</td></tr>
+          <tr><td>three.js</td><td>La vue publique, le time-lapse et l'export 3D.</td></tr>
+          <tr><td>VS Code ou Rider, Git et GitHub</td><td>Écrire le code, le partager, et publier la page du projet.</td></tr>
+        </table>
+      </div>
+
+      <h3>Comptes et réglages</h3>
+      <ul class="liste">
+        <li><strong>Compte développeur Meta</strong> vérifié, membre d'une équipe (organisation) : sans lui, pas de mode développeur.</li>
+        <li><strong>Unity ID</strong>, et un projet relié à Unity Cloud si l'on utilise Netcode avec son service de relais.</li>
+        <li><strong>Compte Photon</strong> et identifiant d'application, seulement si l'on choisit Photon Fusion.</li>
+        <li>Sur chaque casque : mode développeur, débogage USB autorisé, services spatiaux améliorés activés, salle scannée.</li>
+      </ul>
+    </section>
+
+    <!-- 7. Problématiques -->
+    <section id="problematiques">
+      <p class="chapitre">Chapitre 7</p>
+      <h2>Les problématiques à traiter</h2>
+      <div class="problemes">
+        <div class="probleme">
+          <p class="num">01</p>
+          <h3>Voir la même chose à deux</h3>
+          <p>Si les deux casques sont décalés de quelques centimètres, un cube posé par A flotte à côté du mur chez B.
+            Un « cube témoin » posé sur le coin d'une vraie table permet de vérifier l'alignement d'un coup d'œil.</p>
+          <p class="question">Quel écart, en centimètres, reste acceptable pour une fresque à cases de 10 cm ?</p>
+        </div>
+        <div class="probleme">
+          <p class="num">02</p>
+          <h3>Construire sans se gêner</h3>
+          <p>Deux joueurs peuvent viser la même case au même instant, ou effacer le travail de l'autre. Il faut un arbitre,
+            une règle claire et un retour visuel quand un geste est refusé.</p>
+          <p class="question">Premier arrivé, zones réservées, ou chacun sa couleur : quelle règle rend la collaboration agréable ?</p>
+        </div>
+        <div class="probleme">
+          <p class="num">03</p>
+          <h3>Poser un cube avec précision</h3>
+          <p>Pincer dans le vide manque de repères : la profondeur est difficile à juger et les bras se fatiguent vite
+            à force de les lever vers le mur.</p>
+          <p class="question">Comment poser 50 cubes de suite sans erreur ni crampe : aimantation, aperçu, rayon à distance ?</p>
+        </div>
+        <div class="probleme">
+          <p class="num">04</p>
+          <h3>Tenir des milliers de cubes</h3>
+          <p>Le casque réduit la puissance de son processeur et de sa puce graphique quand le passthrough est actif.
+            Un cube par objet fera vite chuter la fluidité, et une image saccadée donne la nausée.</p>
+          <p class="question">Combien de cubes peut-on afficher avant de passer sous 72 images par seconde ?</p>
+        </div>
+        <div class="probleme">
+          <p class="num">05</p>
+          <h3>Sécurité dans la salle</h3>
+          <p>Tables, chaises, sacs, câbles et l'autre joueur : on recule pour admirer son œuvre et on se cogne.
+            Le passthrough aide, mais l'attention est captée par les cubes.</p>
+          <p class="question">Comment délimiter la zone de construction et avertir le joueur avant qu'il ne heurte un obstacle ?</p>
+        </div>
+        <div class="probleme">
+          <p class="num">06</p>
+          <h3>Faire œuvre ensemble</h3>
+          <p>Sans règles, deux personnes posent des cubes au hasard. Une palette réduite, un thème, un modèle à reproduire
+            ou le principe du cadavre exquis transforment le jeu en création.</p>
+          <p class="question">Quelles contraintes font naître une œuvre plutôt qu'un tas de cubes ?</p>
+        </div>
+        <div class="probleme">
+          <p class="num">07</p>
+          <h3>Montrer l'invisible</h3>
+          <p>Le jury ne voit pas ce que voient les casques. La vue publique, la diffusion de l'image d'un casque et le
+            time-lapse doivent raconter la démonstration à eux seuls.</p>
+          <p class="question">Comment rendre la démonstration compréhensible en 5 minutes pour quelqu'un qui n'a jamais porté de casque ?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Journée -->
+    <section id="journee">
+      <p class="chapitre">Chapitre 8</p>
+      <h2>La journée et les livrables</h2>
+      <div class="deroule">
+        <div><b>Matin</b><span>Étapes 1 à 4 : projet Unity, passthrough et mains, grille sur le mur, premiers cubes posés seul.</span></div>
+        <div><b>Midi</b><span>Étape 5 : les deux casques sont alignés sur la même ancre.</span></div>
+        <div><b>Après-midi</b><span>Étapes 6 à 8 : synchronisation et serveur arbitre, vue publique, mode de jeu et règles.</span></div>
+        <div><b>Fin de journée</b><span>Étape 9 : œuvre finale, gel du code, vidéo, time-lapse et répétition du pitch.</span></div>
+      </div>
+      <h3>Ce qu'on attend en fin de journée</h3>
+      <ul class="liste">
+        <li>Une <strong>œuvre commune d'au moins 300 cubes</strong> sur le mur de la salle, construite par les deux casques en même temps.</li>
+        <li>Une démonstration en direct : un cube posé par un joueur apparaît chez l'autre et sur l'écran public.</li>
+        <li>La <strong>vue publique</strong> en 3D, avec le time-lapse de la construction.</li>
+        <li>Une mesure simple : l'écart d'alignement entre les deux casques, relevé au mètre ruban sur le cube témoin.</li>
+        <li>L'œuvre exportée en fichier 3D, une vidéo d'une minute filmée depuis un casque, et un pitch de 5 minutes.</li>
+      </ul>
+    </section>
+
+    <!-- Sources -->
+    <section class="sources">
+      <p class="chapitre">Pour aller plus loin</p>
+      <h2>Sources</h2>
+      <ol>
+        <li><a href="https://developers.meta.com/horizon/documentation/unity/unity-project-setup/">Meta – Créer un projet Unity pour Meta Quest</a></li>
+        <li><a href="https://developers.meta.com/horizon/documentation/android-apps/enable-developer-mode">Meta – Activer le mode développeur et tester sur le casque</a></li>
+        <li><a href="https://developers.meta.com/horizon/documentation/unity/bb-multiplayer-blocks">Meta – Multiplayer Building Blocks (Unity)</a></li>
+        <li><a href="https://developers.meta.com/horizon/documentation/unity/unity-shared-spatial-anchors/">Meta – Shared Spatial Anchors (Unity)</a></li>
+        <li><a href="https://developers.meta.com/vr/blog/colocated-experiences-mr-motif-mixed-reality-multi-user-spatial-anchors/">Meta – Colocated Experiences MR Motif : ancres partagées et tableau blanc partagé</a></li>
+        <li><a href="https://developers.meta.com/horizon/documentation/unity/unity-mr-utility-kit-content-placement">Meta – MRUK : placer du contenu sur les murs de la salle</a></li>
+        <li><a href="https://github.com/oculus-samples/Unity-LocalMultiplayerMR">Meta – Exemple Unity de multijoueur local en réalité mixte</a></li>
+        <li><a href="https://uploadvr.com/quest-hide-boundary-in-mixed-reality">UploadVR – Passthrough et performances sur Quest</a></li>
+        <li><a href="https://developers.meta.com/horizon/documentation/web/webxr-mixed-reality/">Meta – Réalité mixte dans le navigateur (WebXR)</a></li>
+      </ol>
+    </section>
+
   </main>
 
   <footer>
-    <strong>Maison Virtus Realitus</strong> · Master Produits et Services Multimédia · UFR STGI
-    · <a href="../index.html">← Toutes les maisons</a>
+    Maison Virtus Realitus · Master Produits et Services Multimédia · UFR STGI · <a href="../index.html">← Toutes les maisons</a>
   </footer>
 </body>
 </html>
