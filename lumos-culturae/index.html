@@ -3,37 +3,138 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maison Lumos Culturae – Hackathon PSM 2026</title>
+  <title>Maison Lumos Culturae – Montbéliard, 300 ans en un geste – Hackathon PSM 2026</title>
+  <meta name="description" content="Maison Lumos Culturae, Hackathon PSM 2026 : une table de projection interactive où l'on fait glisser un objet pour traverser trois siècles de plans de Montbéliard et ouvrir les cartes postales anciennes des Archives municipales.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital@1&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <style>
     /* Couleurs de la maison Lumos Culturae */
     :root {
-      --fond: #7e1424;      /* couleur principale (fond de l'affiche) */
-      --fond-clair: #8e1c2e; /* nuance pour les blocs */
-      --accent: #f6d48b;    /* couleur d'accent (sous-titre, filets) */
+      --fond: #7e1424;        /* couleur principale (fond de l'affiche) */
+      --fond-clair: #8e1c2e;  /* nuance pour les blocs */
+      --fond-sombre: #5c0d1a; /* encarts dans les blocs */
+      --accent: #f6d48b;      /* couleur d'accent */
       --texte: #ffffff;
+      --doux: #f7e4d6;        /* texte courant */
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: "Inter", system-ui, sans-serif;
       background: var(--fond);
       color: var(--texte);
+      line-height: 1.65;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
-    header { border-top: 6px solid var(--accent); text-align: center; padding: 4rem 1.5rem 3rem; }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    /* En-tête */
+    header { border-top: 6px solid var(--accent); text-align: center; padding: 4rem 1.5rem 2.5rem; }
     .surtitre { color: var(--accent); letter-spacing: .3em; font-size: .8rem; font-weight: 600; text-transform: uppercase; }
     h1 { font-family: "Cinzel", serif; font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.05; margin: 1.5rem 0; }
     .filet { width: 60px; height: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
     .theme { color: var(--accent); letter-spacing: .15em; font-weight: 600; text-transform: uppercase; }
     .devise { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.3rem; opacity: .85; margin-top: .6rem; }
-    main { flex: 1; max-width: 900px; width: 100%; margin: 0 auto; padding: 0 1.5rem 3rem; }
-    section { background: var(--fond-clair); border-left: 4px solid var(--accent); border-radius: 6px; padding: 1.5rem; margin-bottom: 1.5rem; }
-    h2 { font-family: "Cinzel", serif; color: var(--accent); margin-bottom: .6rem; }
-    footer { background: #fff; color: #222; padding: 1rem 1.5rem; font-size: .85rem; }
-    footer a { color: var(--fond); }
+    .projet-titre { font-family: "Cinzel", serif; font-size: clamp(1.6rem, 4.5vw, 2.3rem); margin-top: 2.6rem; }
+    .projet-accroche { max-width: 640px; margin: .7rem auto 0; color: var(--doux); }
+
+    /* Sommaire */
+    nav.sommaire { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; max-width: 920px; margin: 0 auto 2.5rem; padding: 0 1.5rem; }
+    nav.sommaire a { color: var(--doux); text-decoration: none; border: 1px solid rgba(246,212,139,.45); border-radius: 999px; padding: .3rem .9rem; font-size: .85rem; }
+    nav.sommaire a:hover { background: var(--fond-clair); color: var(--texte); }
+
+    main { flex: 1; max-width: 920px; width: 100%; margin: 0 auto; padding: 0 1.5rem 3rem; }
+    section { background: var(--fond-clair); border-left: 4px solid var(--accent); border-radius: 6px; padding: 1.75rem 1.75rem 1.5rem; margin-bottom: 1.75rem; }
+    .chapitre { color: var(--accent); font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; font-weight: 600; }
+    h2 { font-family: "Cinzel", serif; color: var(--accent); font-size: 1.55rem; line-height: 1.25; margin: .2rem 0 1rem; }
+    h3 { font-family: "Cinzel", serif; color: var(--texte); font-size: 1.1rem; margin: 1.4rem 0 .4rem; }
+    p, li { color: var(--doux); }
+    p + p { margin-top: .9rem; }
+    strong { color: var(--texte); }
+    ul.liste { margin: .6rem 0 0 1.2rem; }
+    ul.liste li + li { margin-top: .35rem; }
+    code { background: var(--fond-sombre); color: var(--accent); border-radius: 4px; padding: .05rem .35rem; font-size: .88em; }
+    pre { background: var(--fond-sombre); border-radius: 6px; padding: 1rem; overflow-x: auto; margin: .8rem 0; }
+    pre code { background: none; padding: 0; color: #fbefd9; font-size: .85rem; }
+
+    /* Citation */
+    blockquote { border-left: 2px solid var(--accent); margin: 1.1rem 0; padding: .2rem 0 .2rem 1rem; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.25rem; color: var(--texte); }
+
+    /* Chiffres clés */
+    .chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: .9rem; margin: 1.3rem 0 .4rem; }
+    .chiffres div { background: var(--fond-sombre); border-radius: 6px; padding: 1rem; text-align: center; }
+    .chiffres b { display: block; font-family: "Cinzel", serif; color: var(--accent); font-size: 1.45rem; line-height: 1.2; }
+    .chiffres span { font-size: .82rem; color: var(--doux); }
+
+    /* Cartes (gestes, modes, rôles) */
+    .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .8rem; margin-top: 1rem; }
+    .carte { background: var(--fond-sombre); border-radius: 6px; padding: .9rem 1rem; border-top: 3px solid var(--c, var(--accent)); }
+    .carte .pic { font-size: 1.3rem; color: var(--c, var(--accent)); line-height: 1; }
+    .carte b { display: block; color: var(--texte); margin: .35rem 0 .2rem; }
+    .carte span { font-size: .86rem; }
+
+    /* Schéma */
+    figure { margin: 1.3rem 0 .4rem; }
+    figure svg { width: 100%; height: auto; display: block; background: var(--fond-sombre); border-radius: 6px; }
+    figcaption { font-size: .82rem; color: var(--doux); opacity: .85; margin-top: .5rem; text-align: center; }
+
+    /* Chaîne technique */
+    ol.chaine { list-style: none; counter-reset: c; margin-top: 1rem; }
+    ol.chaine li { counter-increment: c; position: relative; padding: .1rem 0 .9rem 2.6rem; }
+    ol.chaine li::before { content: counter(c); position: absolute; left: 0; top: 0; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent); color: var(--fond); font-weight: 700; font-size: .9rem; display: grid; place-items: center; }
+    ol.chaine b { display: block; color: var(--texte); margin-bottom: .15rem; }
+
+    /* Comparatif */
+    .tableau { overflow-x: auto; }
+    table.compare { width: 100%; min-width: 560px; border-collapse: collapse; margin: 1rem 0; font-size: .9rem; }
+    table.compare th, table.compare td { padding: .55rem .7rem; border-bottom: 1px solid rgba(246,212,139,.25); text-align: left; vertical-align: top; }
+    table.compare th { color: var(--accent); font-family: "Cinzel", serif; font-weight: 600; }
+    table.compare td:first-child { color: var(--texte); font-weight: 600; white-space: nowrap; }
+
+    table.compare.simple { min-width: 0; }
+    table.compare.simple td:first-child { white-space: normal; width: 34%; }
+
+    /* Étapes de réalisation */
+    .etapes { display: grid; gap: 1rem; margin-top: 1.2rem; }
+    .etape { background: var(--fond-sombre); border-radius: 6px; padding: 1.1rem 1.2rem; }
+    .etape .tete { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; }
+    .etape .n { font-family: "Cinzel", serif; color: var(--accent); font-size: 1.5rem; line-height: 1; }
+    .etape h3 { margin: 0; font-size: 1.05rem; }
+    .etape .quand { margin-left: auto; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--fond); background: var(--accent); border-radius: 999px; padding: .1rem .6rem; font-weight: 600; }
+    .etape ul { margin: .6rem 0 0 1.2rem; font-size: .92rem; }
+    .etape ul li + li { margin-top: .25rem; }
+    .etape .outils { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .7rem; }
+    .etape .outils span { font-size: .78rem; border: 1px solid rgba(246,212,139,.45); border-radius: 999px; padding: .1rem .55rem; color: var(--doux); }
+    .etape .fini { margin-top: .7rem; font-size: .9rem; color: var(--texte); }
+    .etape .fini::before { content: "✓ "; color: #6fe0b8; font-weight: 700; }
+
+    /* Problématiques */
+    .problemes { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .probleme { background: var(--fond-sombre); border-radius: 6px; padding: 1.1rem 1.2rem; }
+    .probleme .num { font-family: "Cinzel", serif; color: var(--accent); font-size: .85rem; letter-spacing: .1em; }
+    .probleme h3 { margin: .2rem 0 .45rem; font-size: 1.05rem; }
+    .probleme p { font-size: .92rem; }
+    .probleme .question { margin-top: .6rem; color: var(--texte); font-style: italic; }
+
+    /* Déroulé */
+    .deroule { margin-top: 1rem; }
+    .deroule div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid rgba(246,212,139,.2); }
+    .deroule div:last-child { border-bottom: 0; }
+    .deroule b { color: var(--accent); font-family: "Cinzel", serif; }
+
+    .sources ol { margin: .6rem 0 0 1.3rem; font-size: .85rem; }
+    .sources li + li { margin-top: .3rem; }
+
+    footer { background: var(--fond-clair); border-top: 2px solid var(--accent); color: var(--doux); padding: 1rem 1.5rem; font-size: .85rem; text-align: center; }
+    footer a { color: var(--accent); }
+
+    @media (max-width: 560px) {
+      section { padding: 1.3rem 1.1rem 1.1rem; }
+      .deroule div { grid-template-columns: 1fr; gap: .1rem; }
+    }
   </style>
 </head>
 <body>
@@ -43,20 +144,446 @@
     <div class="filet"></div>
     <p class="theme">Médiation culturelle augmentée</p>
     <p class="devise">« Lux in operibus »</p>
+
+    <p class="projet-titre">Montbéliard, 300 ans en un geste</p>
+    <p class="projet-accroche">Une table blanche, un vidéoprojecteur au-dessus, quelques objets à faire glisser.
+      Le plan de Montbéliard remonte le temps, de 1716 à aujourd'hui, et chaque rue ouvre sa carte postale ancienne,
+      tirée des fonds des Archives municipales.</p>
   </header>
 
+  <nav class="sommaire" aria-label="Sommaire">
+    <a href="#ville">1. Une ville, trois siècles</a>
+    <a href="#archives">2. Les archives</a>
+    <a href="#projet">3. Le projet</a>
+    <a href="#technique">4. Sous le capot</a>
+    <a href="#etapes">5. Étapes de réalisation</a>
+    <a href="#outils">6. La boîte à outils</a>
+    <a href="#problematiques">7. Problématiques</a>
+    <a href="#journee">8. Journée et livrables</a>
+  </nav>
+
   <main>
-    <!-- À compléter : présentation du projet -->
-    <section>
-      <h2>Le projet</h2>
-      <p>Description à venir…</p>
+
+    <!-- 1. Contexte -->
+    <section id="ville">
+      <p class="chapitre">Chapitre 1</p>
+      <h2>Une ville, trois siècles</h2>
+      <p>Montbéliard n'a pas l'histoire d'une ville française ordinaire. Pendant quatre siècles, jusqu'en 1793, la « cité des
+        Princes » appartient aux comtes puis ducs de Wurtemberg, dont le château domine encore le centre. Le comté devient
+        au XVI<sup>e</sup> siècle une enclave luthérienne entre la France catholique et la Suisse réformée, et ne rejoint la
+        France qu'avec la Révolution. Au XIX<sup>e</sup> et au XX<sup>e</sup> siècle, l'industrie, Peugeot en tête,
+        transforme le pays tout entier.</p>
+      <p>Cette histoire se lit dans la forme même de la ville : les remparts, les jardins, les rivières canalisées,
+        les rues percées puis renommées. Encore faut-il pouvoir la voir. Les plans anciens dorment dans des boîtes
+        d'archives ou sur des portails en ligne que peu de gens consultent, et les cartes postales d'autrefois restent
+        dans des albums.</p>
+      <blockquote>Et si l'on pouvait poser la main sur la ville, et la faire remonter le temps d'un seul geste ?</blockquote>
+      <p>C'est la mission de la maison Lumos Culturae : <strong>éclairer les œuvres et les traces du passé</strong>,
+        et les rendre manipulables par tous, sans écran ni casque, autour d'une simple table.</p>
     </section>
-    <!-- À compléter : équipe, démo, captures, etc. -->
+
+    <!-- 2. Archives -->
+    <section id="archives">
+      <p class="chapitre">Chapitre 2</p>
+      <h2>Les archives, matière première du projet</h2>
+      <p>Le projet repose sur quatre plans de la ville, à quatre époques, et sur un fonds de cartes postales.</p>
+      <div class="cartes">
+        <div class="carte"><div class="pic">1716</div><b>Les plans parcellaires de Hittel</b><span>Dessinés entre 1715 et 1718, à l'échelle du « pied de Montbéliard ». Archives municipales, cote II 9.</span></div>
+        <div class="carte"><div class="pic">1812</div><b>Le cadastre napoléonien</b><span>Le premier plan cadastral uniforme, levé par le géomètre Jean-Georges Gramm. Numérisé et consultable en ligne.</span></div>
+        <div class="carte"><div class="pic">1859</div><b>Le plan parcellaire de Pawlowski</b><span>Des dessins lavés au 1:500, d'une grande précision, juste avant les grandes transformations industrielles.</span></div>
+        <div class="carte"><div class="pic">2026</div><b>La ville d'aujourd'hui</b><span>Le fond de carte actuel (OpenStreetMap ou IGN), qui sert de référence pour caler tous les autres.</span></div>
+      </div>
+      <div class="chiffres">
+        <div><b>4</b><span>époques superposées</span></div>
+        <div><b>310 ans</b><span>de 1716 à aujourd'hui</span></div>
+        <div><b>1 500</b><span>cartes postales anciennes, recto et verso</span></div>
+        <div><b>10</b><span>cartes postales placées sur la carte en fin de journée</span></div>
+      </div>
+      <p>Les Archives municipales de Montbéliard ont mis en ligne une grande partie de leurs collections iconographiques :
+        le cadastre napoléonien, les 1 500 cartes postales anciennes, des affiches, des plans, des photos et des gravures.
+        Les plans de 1716 et de 1859 ont aussi été reproduits par l'Inventaire du patrimoine de Bourgogne-Franche-Comté.</p>
+      <p><strong>Attention aux droits :</strong> la Ville a adopté un règlement sur la réutilisation des données publiques détenues par
+        ses Archives, et les reproductions de l'Inventaire précisent que leur réutilisation est soumise à autorisation.
+        Le projet cite donc la cote de chaque document affiché, et les encadrants prennent contact avec les Archives avant
+        toute diffusion publique.</p>
+    </section>
+
+    <!-- 3. Le projet -->
+    <section id="projet">
+      <p class="chapitre">Chapitre 3</p>
+      <h2>Le projet : une table qui remonte le temps</h2>
+      <p>Un vidéoprojecteur fixé au-dessus d'une table blanche y projette le plan de Montbéliard. Une caméra, placée à côté,
+        observe la table. Le visiteur ne touche ni clavier ni souris : il <strong>déplace des objets</strong> posés sur la table,
+        et la carte réagit.</p>
+
+      <figure>
+        <svg viewBox="0 0 720 360" role="img" aria-label="La table vue de dessus : le plan de Montbéliard projeté, une frise du temps sur le bord avant avec le curseur entre 1812 et 1859, une loupe qui révèle le plan ancien, et un panneau qui affiche la carte postale.">
+          <defs>
+            <pattern id="vieux" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#e9d3a6"/><path d="M0 8L8 0" stroke="#b9925a" stroke-width="1"/></pattern>
+            <clipPath id="loupe"><circle cx="300" cy="150" r="58"/></clipPath>
+          </defs>
+          <g font-family="Inter, sans-serif" font-size="12" fill="#f7e4d6">
+            <text x="24" y="24" font-weight="600" fill="#f6d48b">La table, vue de dessus</text>
+            <text x="696" y="24" text-anchor="end">caméra + vidéoprojecteur au-dessus ↓</text>
+          </g>
+          <!-- table -->
+          <rect x="24" y="36" width="672" height="300" rx="8" fill="#fbf6ee"/>
+          <!-- carte actuelle -->
+          <g>
+            <rect x="44" y="52" width="440" height="220" fill="#f1ece4"/>
+            <path d="M44 210 C 130 180, 200 240, 290 215 S 430 170, 484 190" fill="none" stroke="#8fb8d8" stroke-width="14"/>
+            <g stroke="#c9bfb3" stroke-width="5" fill="none">
+              <path d="M60 90 L 470 120"/><path d="M120 60 L 160 270"/><path d="M250 56 L 240 270"/><path d="M380 60 L 410 270"/><path d="M60 160 L 470 150"/>
+            </g>
+            <rect x="200" y="96" width="46" height="30" rx="3" fill="#cfa9a0"/>
+            <text x="223" y="89" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#7e1424">château</text>
+          </g>
+          <!-- loupe : plan ancien -->
+          <g clip-path="url(#loupe)">
+            <rect x="230" y="80" width="140" height="140" fill="url(#vieux)"/>
+            <path d="M230 205 C 270 195, 300 230, 370 205" fill="none" stroke="#7b9fb5" stroke-width="12"/>
+            <g stroke="#8a5a2b" stroke-width="2" fill="none"><path d="M240 120 L 370 130"/><path d="M260 90 L 270 220"/><path d="M330 90 L 320 220"/><rect x="262" y="106" width="56" height="40" fill="#d6b27a"/></g>
+          </g>
+          <circle cx="300" cy="150" r="58" fill="none" stroke="#7e1424" stroke-width="5"/>
+          <rect x="342" y="192" width="30" height="12" rx="6" transform="rotate(45 357 198)" fill="#7e1424"/>
+          <text x="300" y="232" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#7e1424" font-weight="700">la loupe : 1716</text>
+          <!-- point carte postale -->
+          <circle cx="410" cy="110" r="8" fill="#f6a23c" stroke="#7e1424" stroke-width="2"/>
+          <circle cx="140" cy="150" r="8" fill="#f6a23c" stroke="#7e1424" stroke-width="2"/>
+          <circle cx="430" cy="235" r="8" fill="#f6a23c" stroke="#7e1424" stroke-width="2"/>
+          <!-- frise du temps -->
+          <line x1="64" y1="300" x2="464" y2="300" stroke="#7e1424" stroke-width="3"/>
+          <g font-family="Inter, sans-serif" font-size="12" fill="#7e1424" text-anchor="middle" font-weight="700">
+            <circle cx="64" cy="300" r="5" fill="#7e1424"/><text x="64" y="324">1716</text>
+            <circle cx="197" cy="300" r="5" fill="#7e1424"/><text x="197" y="324">1812</text>
+            <circle cx="331" cy="300" r="5" fill="#7e1424"/><text x="331" y="324">1859</text>
+            <circle cx="464" cy="300" r="5" fill="#7e1424"/><text x="464" y="324">aujourd'hui</text>
+          </g>
+          <rect x="246" y="285" width="30" height="30" rx="6" fill="#7e1424"/>
+          <rect x="252" y="291" width="18" height="18" fill="#fbf6ee"/><rect x="255" y="294" width="6" height="6" fill="#7e1424"/><rect x="261" y="300" width="6" height="6" fill="#7e1424"/>
+          <text x="261" y="276" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#7e1424">le curseur du temps</text>
+          <!-- panneau carte postale -->
+          <rect x="510" y="52" width="166" height="220" rx="6" fill="#efe3cf" stroke="#c9b08a"/>
+          <rect x="524" y="66" width="138" height="92" fill="url(#vieux)"/>
+          <g font-family="Inter, sans-serif" fill="#5c0d1a">
+            <text x="524" y="176" font-size="11" font-weight="700">Bord de la Luzine,</text>
+            <text x="524" y="190" font-size="11" font-weight="700">place de l'Enclos</text>
+            <text x="524" y="206" font-size="10">début du XXᵉ siècle</text>
+            <text x="524" y="228" font-size="9">AM Montbéliard, Cartes postales,</text>
+            <text x="524" y="240" font-size="9">Rivières, n° 13</text>
+            <text x="524" y="260" font-size="10" font-weight="700">▶ écouter la notice</text>
+          </g>
+          <text x="593" y="292" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#7e1424">la carte postale du lieu</text>
+        </svg>
+        <figcaption>Le curseur glisse sur la frise et fond le plan d'une époque dans l'autre ; la loupe révèle le plan de 1716 sous la ville actuelle ; chaque point ouvre sa carte postale.</figcaption>
+      </figure>
+
+      <h3>Trois objets, trois gestes</h3>
+      <div class="cartes">
+        <div class="carte"><div class="pic">⧗</div><b>Le curseur du temps</b><span>On le fait glisser le long de la frise imprimée sur le bord de la table : le plan passe en fondu de 1716 à 1812, à 1859, puis à aujourd'hui.</span></div>
+        <div class="carte"><div class="pic">◎</div><b>La loupe</b><span>Posée sur la carte, elle ouvre une fenêtre sur une autre époque : la ville actuelle autour, le plan ancien à l'intérieur.</span></div>
+        <div class="carte"><div class="pic">✉</div><b>Le jeton carte postale</b><span>Posé sur un point orange, il affiche la carte postale ancienne de ce lieu, recto et verso, et lit sa notice à voix haute.</span></div>
+      </div>
+
+      <h3>Un parcours à travers les siècles</h3>
+      <p>En plus de l'exploration libre, la table propose un court récit guidé : « Suivez la Luzine », « Les remparts disparus »,
+        « Du château à la gare ». Le visiteur avance d'étape en étape en déplaçant ses objets, et chaque étape associe
+        un lieu, une époque et une carte postale. Une partie du travail des équipes est donc un <strong>travail de médiation</strong> :
+        retrouver où chaque carte postale a été prise, vérifier les dates, écrire des notices courtes et justes.</p>
+
+      <h3>Pour qui ?</h3>
+      <ul class="liste">
+        <li><strong>Le grand public</strong> d'un musée ou d'une exposition : le château, une journée du patrimoine.</li>
+        <li><strong>Les scolaires</strong> : comprendre comment une ville se transforme, en manipulant plutôt qu'en lisant.</li>
+        <li><strong>Les habitants</strong> : retrouver leur rue, leur maison, et ce qu'il y avait avant.</li>
+      </ul>
+    </section>
+
+    <!-- 4. Technique -->
+    <section id="technique">
+      <p class="chapitre">Chapitre 4</p>
+      <h2>Sous le capot</h2>
+      <ol class="chaine">
+        <li><b>Caler les plans anciens</b>Dans QGIS, chaque plan numérisé est géoréférencé : on relie des points reconnaissables
+          (église, angle du château, pont) à leur position actuelle. Les plans sont ensuite découpés en tuiles.</li>
+        <li><b>Afficher la carte</b>Une page web Leaflet, en plein écran sur le vidéoprojecteur, empile le fond actuel et les
+          trois plans anciens ; l'opacité de chaque couche dépend de la position du curseur du temps.</li>
+        <li><b>Voir la table</b>La caméra filme la table. Quatre marqueurs projetés dans les coins permettent de calculer la
+          correspondance entre l'image de la caméra et l'image projetée (une homographie, avec OpenCV).</li>
+        <li><b>Reconnaître les objets</b>Chaque objet porte un marqueur ArUco collé dessous ou dessus. OpenCV donne sa position
+          et son orientation, bien plus sûrement que la détection des mains sous la lumière du projecteur.</li>
+        <li><b>Relier les deux</b>Un petit programme Python envoie la position des objets à la page web par WebSocket,
+          plusieurs fois par seconde.</li>
+        <li><b>Les cartes postales et la voix</b>Un fichier GeoJSON décrit chaque point : image, cote, date, notice.
+          La notice est lue par la synthèse vocale du navigateur.</li>
+      </ol>
+
+      <h3>Un point de la carte, en données</h3>
+<pre><code>{
+  "type": "Feature",
+  "geometry": { "type": "Point", "coordinates": [6.7989, 47.5097] },
+  "properties": {
+    "titre": "Bord de la Luzine, place de l'Enclos",
+    "epoque": "début du XXe siècle",
+    "image": "cp/rivieres-13-recto.jpg",
+    "verso": "cp/rivieres-13-verso.jpg",
+    "cote": "AM Montbéliard, Cartes postales, Rivières, n° 13",
+    "notice": "Texte court, écrit et vérifié par l'équipe.",
+    "parcours": ["suivez-la-luzine"]
+  }
+}</code></pre>
+      <p>Les coordonnées ci-dessus sont données à titre d'exemple : retrouver l'emplacement exact de chaque prise de vue
+        fait partie du travail.</p>
+    </section>
+
+    <!-- 5. Étapes -->
+    <section id="etapes">
+      <p class="chapitre">Chapitre 5</p>
+      <h2>Les étapes de réalisation</h2>
+      <p>Dix étapes, de la veille à la démonstration. Chacune se termine par un test simple : tant qu'il ne passe pas,
+        on ne passe pas à la suivante. L'étape 0 est à la charge des encadrants.</p>
+
+      <div class="etapes">
+
+        <div class="etape">
+          <div class="tete"><span class="n">0</span><h3>Préparer la table et les documents</h3><span class="quand">La veille</span></div>
+          <ul>
+            <li>Fixer le vidéoprojecteur au-dessus de la table, orienté vers le bas, et la caméra juste à côté, avec une vue de toute la table.</li>
+            <li>Régler la caméra en exposition manuelle, plus basse, pour qu'elle ne soit pas éblouie par la projection.</li>
+            <li>Télécharger les plans (1716, 1812, 1859) et une sélection de 30 cartes postales, en notant la cote de chacun.</li>
+            <li>Lire le règlement de réutilisation des Archives municipales et prévenir les Archives du projet.</li>
+            <li>Imprimer les marqueurs ArUco et les coller sur trois objets (palets en bois, jetons, galets).</li>
+          </ul>
+          <div class="outils"><span>Vidéoprojecteur</span><span>Webcam Logitech</span><span>Portail des Archives</span><span>Marqueurs ArUco</span></div>
+          <p class="fini">L'image projetée couvre la table, et la caméra voit les quatre coins.</p>
+        </div>
+
+        <div class="etape">
+          <div class="tete"><span class="n">1</span><h3>Caler les plans anciens</h3><span class="quand">8 h</span></div>
+          <ul>
+            <li>Dans QGIS, ouvrir le fond actuel (OpenStreetMap) et le géoréférenceur.</li>
+            <li>Pour chaque plan, placer une dizaine de points de calage sur des repères qui n'ont pas bougé : château, temples, ponts, angles de rues.</li>
+            <li>Commencer par le plan de 1859, le plus précis, puis 1812, puis 1716, le plus difficile.</li>
+          </ul>
+          <div class="outils"><span>QGIS</span><span>Géoréférenceur</span><span>OpenStreetMap</span></div>
+          <p class="fini">Le château et la rivière tombent au même endroit sur les quatre époques, à quelques mètres près.</p>
+        </div>
+
+        <div class="etape">
+          <div class="tete"><span class="n">2</span><h3>Fabriquer les tuiles et la carte web</h3><span class="quand">9 h 30</span></div>
+          <ul>
+            <li>Exporter chaque plan calé en tuiles (outil « Générer des tuiles XYZ » de QGIS, ou gdal2tiles).</li>
+            <li>Créer la page Leaflet en plein écran : un fond actuel et trois couches anciennes dont on règle l'opacité.</li>
+            <li>Tout servir en local, pour ne pas dépendre d'Internet pendant la démonstration.</li>
+          </ul>
+          <div class="outils"><span>QGIS</span><span>GDAL</span><span>Leaflet</span><span>Python http.server</span></div>
+          <p class="fini">Un curseur à l'écran fait passer la carte d'une époque à l'autre, en fondu.</p>
+        </div>
+
+        <div class="etape">
+          <div class="tete"><span class="n">3</span><h3>Calibrer la caméra et le projecteur</h3><span class="quand">10 h 30</span></div>
+          <ul>
+            <li>Projeter quatre marqueurs ArUco dans les coins, les détecter avec la caméra et calculer l'homographie.</li>
+            <li>Enregistrer le résultat dans un fichier, pour ne pas recalibrer à chaque lancement.</li>
+          </ul>
+          <div class="outils"><span>OpenCV</span><span>cv2.findHomography</span></div>
+          <p class="fini">Un doigt posé sur la table et le point calculé tombent au même endroit, à 1 cm près.</p>
+        </div>
+
+        <div class="etape">
+          <div class="tete"><span class="n">4</span><h3>Suivre les objets</h3><span class="quand">11 h 30</span></div>
+          <ul>
+            <li>Détecter les trois marqueurs ArUco à chaque image, et convertir leur position en coordonnées de la projection.</li>
+            <li>Lisser les positions pour éviter les tremblements, et envoyer le tout à la page web par WebSocket.</li>
+          </ul>
+          <div class="outils"><span>OpenCV ArUco</span><span>Python</span><span>websockets</span></div>
+          <p class="fini">On déplace un objet, et un cercle projeté le suit sans décalage visible.</p>
+        </div>
+
+        <div class="etape">
+          <div class="tete"><span class="n">5</span><h3>Le curseur du temps</h3><span class="quand">13 h 30</span></div>
+          <ul>
+            <li>Imprimer ou projeter la frise sur le bord avant de la table.</li>
+            <li>Relier la position du curseur sur la frise à l'opacité des couches : entre deux dates, les deux plans se fondent l'un dans l'autre.</li>
+          </ul>
+          <div class="outils"><span>Leaflet</span><span>JavaScript</span></div>
+          <p class="fini">Glisser le curseur fait remonter la ville de 2026 à 1716 en une seconde.</p>
+        </div>
+
+        <div class="etape">
+          <div class="tete"><span class="n">6</span><h3>La loupe</h3><span class="quand">14 h 30</span></div>
+          <ul>
+            <li>Afficher un plan ancien uniquement dans un cercle centré sur la loupe (masque circulaire sur la couche).</li>
+            <li>Changer l'époque de la loupe en la faisant tourner sur elle-même.</li>
+          </ul>
+          <div class="outils"><span>Leaflet</span><span>CSS clip-path</span></div>
+          <p class="fini">La loupe révèle le plan de 1716 sous la ville actuelle, et le suit quand on la déplace.</p>
+        </div>
+
+        <div class="etape">
+          <div class="tete"><span class="n">7</span><h3>Les cartes postales et la voix</h3><span class="quand">15 h 30</span></div>
+          <ul>
+            <li>Placer au moins 10 cartes postales sur la carte, dans le GeoJSON, en vérifiant chaque emplacement.</li>
+            <li>Écrire pour chacune une notice de deux ou trois phrases, avec sa cote.</li>
+            <li>Afficher la carte postale sur le panneau à droite de la table, et lire la notice avec la synthèse vocale.</li>
+          </ul>
+          <div class="outils"><span>GeoJSON</span><span>Web Speech API</span><span>Portail des Archives</span></div>
+          <p class="fini">Le jeton posé sur un point affiche la bonne carte postale et lit sa notice.</p>
+        </div>
+
+        <div class="etape">
+          <div class="tete"><span class="n">8</span><h3>Le parcours guidé</h3><span class="quand">16 h 30</span></div>
+          <ul>
+            <li>Écrire un parcours de cinq étapes, chacune avec un lieu, une époque et une carte postale.</li>
+            <li>Le faire tester par deux personnes extérieures à l'équipe.</li>
+          </ul>
+          <div class="outils"><span>Papier et crayon</span><span>GeoJSON</span></div>
+          <p class="fini">Un visiteur qui découvre la table suit le parcours seul, sans explication.</p>
+        </div>
+
+        <div class="etape">
+          <div class="tete"><span class="n">9</span><h3>Préparer la démonstration</h3><span class="quand">17 h</span></div>
+          <ul>
+            <li>Geler le code, filmer une vidéo d'une minute de la table en fonctionnement, en plan large.</li>
+            <li>Préparer le pitch de 5 minutes, avec les crédits des documents d'archives.</li>
+          </ul>
+          <div class="outils"><span>Téléphone sur pied</span><span>Diaporama</span></div>
+          <p class="fini">Le pitch tient en 5 minutes, et la démonstration a un plan B en vidéo.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. Outils -->
+    <section id="outils">
+      <p class="chapitre">Chapitre 6</p>
+      <h2>La boîte à outils</h2>
+
+      <h3>Matériel</h3>
+      <div class="tableau">
+        <table class="compare simple">
+          <tr><td>1 table blanche</td><td>Mate de préférence : une surface brillante renvoie des reflets dans la caméra.</td></tr>
+          <tr><td>1 vidéoprojecteur</td><td>Fixé au-dessus de la table, orienté vers le bas, sur une potence ou un pied solide.</td></tr>
+          <tr><td>1 webcam Logitech</td><td>Placée au plus près du projecteur, pour limiter le décalage entre ce qu'elle voit et ce qui est projeté.</td></tr>
+          <tr><td>1 ordinateur</td><td>Il fait tourner à la fois la détection (Python) et la carte (navigateur), avec deux sorties d'écran.</td></tr>
+          <tr><td>3 objets</td><td>Palets, jetons ou galets, avec un marqueur ArUco imprimé et collé.</td></tr>
+          <tr><td>Une frise imprimée</td><td>À coller sur le bord avant de la table : 1716, 1812, 1859, aujourd'hui.</td></tr>
+          <tr><td>Une enceinte</td><td>Pour la lecture des notices.</td></tr>
+          <tr><td>Petit matériel</td><td>Ruban adhésif, rallonges, un tissu sombre pour couvrir la table si la lumière de la salle gêne.</td></tr>
+        </table>
+      </div>
+
+      <h3>Logiciels</h3>
+      <div class="tableau">
+        <table class="compare simple">
+          <tr><td>QGIS</td><td>Géoréférencer les plans anciens et générer les tuiles.</td></tr>
+          <tr><td>GDAL</td><td>Découper les plans en tuiles en ligne de commande (gdal2tiles), si besoin.</td></tr>
+          <tr><td>Leaflet</td><td>Afficher la carte et ses couches dans une page web plein écran.</td></tr>
+          <tr><td>Python 3 et OpenCV</td><td>Capturer la caméra, calibrer, détecter les marqueurs ArUco.</td></tr>
+          <tr><td>websockets</td><td>Envoyer la position des objets de Python vers la page web.</td></tr>
+          <tr><td>Web Speech API</td><td>Lire les notices à voix haute, directement dans le navigateur.</td></tr>
+          <tr><td>VS Code, Git et GitHub</td><td>Écrire le code, le partager, et publier la page du projet.</td></tr>
+        </table>
+      </div>
+
+      <h3>Sources de données</h3>
+      <ul class="liste">
+        <li><strong>Archives municipales de Montbéliard</strong> : plans anciens, cadastre napoléonien, cartes postales.</li>
+        <li><strong>Archives départementales du Doubs</strong> : cadastre napoléonien de Montbéliard, cote 3P389.</li>
+        <li><strong>Inventaire du patrimoine de Bourgogne-Franche-Comté</strong> : reproductions et descriptions des plans de 1716 et de 1859.</li>
+        <li><strong>OpenStreetMap</strong> ou le Géoportail de l'IGN : le fond de carte actuel.</li>
+      </ul>
+    </section>
+
+    <!-- 7. Problématiques -->
+    <section id="problematiques">
+      <p class="chapitre">Chapitre 7</p>
+      <h2>Les problématiques à traiter</h2>
+      <div class="problemes">
+        <div class="probleme">
+          <p class="num">01</p>
+          <h3>Superposer trois siècles</h3>
+          <p>Les plans anciens ne sont pas faits pour s'aligner : échelles en pieds de Montbéliard, feuilles séparées,
+            papier déformé, rues disparues. Un plan mal calé détruit l'effet de fondu.</p>
+          <p class="question">Quels repères ont traversé trois siècles sans bouger, et combien en faut-il par plan ?</p>
+        </div>
+        <div class="probleme">
+          <p class="num">02</p>
+          <h3>Voir sous la lumière</h3>
+          <p>La caméra filme une table éclairée par le projecteur : les objets se camouflent dans l'image projetée,
+            et certains projecteurs font scintiller l'image.</p>
+          <p class="question">Quels marqueurs, quel réglage de caméra et quelles couleurs rendent la détection fiable ?</p>
+        </div>
+        <div class="probleme">
+          <p class="num">03</p>
+          <h3>Un geste évident</h3>
+          <p>Le visiteur doit comprendre seul ce que fait chaque objet, sans mode d'emploi. La forme de l'objet,
+            la frise et les retours visuels doivent parler d'eux-mêmes.</p>
+          <p class="question">Comment un objet dit-il, par sa seule forme, « fais-moi glisser » ou « pose-moi ici » ?</p>
+        </div>
+        <div class="probleme">
+          <p class="num">04</p>
+          <h3>Dire juste</h3>
+          <p>Chaque notice affirme un lieu, une date, une histoire. Une erreur de localisation ou une anecdote inventée
+            discrédite tout le dispositif.</p>
+          <p class="question">Comment vérifier chaque information, et que dire quand on ne sait pas ?</p>
+        </div>
+        <div class="probleme">
+          <p class="num">05</p>
+          <h3>Respecter les droits</h3>
+          <p>Les documents appartiennent aux Archives, et leur réutilisation est encadrée. Le projet doit citer chaque
+            source et obtenir les autorisations avant toute diffusion publique.</p>
+          <p class="question">Que peut-on montrer pendant le hackathon, et que faut-il demander pour aller plus loin ?</p>
+        </div>
+        <div class="probleme">
+          <p class="num">06</p>
+          <h3>À plusieurs autour de la table</h3>
+          <p>Une table invite plusieurs personnes à la fois. Deux mains peuvent saisir le même objet, et le texte
+            projeté se lit à l'envers depuis l'autre côté.</p>
+          <p class="question">Comment rendre la table lisible et partageable par quatre visiteurs en même temps ?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Journée -->
+    <section id="journee">
+      <p class="chapitre">Chapitre 8</p>
+      <h2>La journée et les livrables</h2>
+      <div class="deroule">
+        <div><b>Matin</b><span>Étapes 1 à 4 : plans calés, carte web, calibration et suivi des objets.</span></div>
+        <div><b>Midi</b><span>Un objet déplacé sur la table est suivi par la projection.</span></div>
+        <div><b>Après-midi</b><span>Étapes 5 à 8 : curseur du temps, loupe, cartes postales et parcours guidé.</span></div>
+        <div><b>Fin de journée</b><span>Étape 9 : gel du code, vidéo et répétition du pitch.</span></div>
+      </div>
+      <h3>Ce qu'on attend en fin de journée</h3>
+      <ul class="liste">
+        <li><strong>Trois époques superposables</strong> sur le fond actuel, avec un fondu commandé par le curseur du temps.</li>
+        <li><strong>Dix cartes postales</strong> placées sur la carte, chacune avec sa notice vérifiée et sa cote.</li>
+        <li>Une loupe qui révèle un plan ancien sous la ville actuelle.</li>
+        <li>Un parcours guidé de cinq étapes, testé par des visiteurs extérieurs à l'équipe.</li>
+        <li>Une vidéo d'une minute et un pitch de 5 minutes, avec les crédits des archives.</li>
+      </ul>
+    </section>
+
+    <!-- Sources -->
+    <section class="sources">
+      <p class="chapitre">Pour aller plus loin</p>
+      <h2>Sources</h2>
+      <ol>
+        <li><a href="https://www.rfgenealogie.com/node/3809">RFGénéalogie – Le portail des Archives municipales de Montbéliard (cadastre de 1812, 1 500 cartes postales)</a></li>
+        <li><a href="https://patrimoine.bourgognefranchecomte.fr/dossier/pdf/IA00053414">Inventaire du patrimoine de Bourgogne-Franche-Comté – Plans parcellaires de 1715-1718 et de 1859</a></li>
+        <li><a href="https://gertrude-d.bourgognefranchecomte.fr/dossier/pdf/5409777b-c08e-474a-b3a7-739b562c06ff/ville.pdf">Inventaire du patrimoine – Dossier « Montbéliard, ville » et ses illustrations</a></li>
+        <li><a href="https://france-cadastre.fr/cadastre-ancien/25/montbeliard/">Le cadastre napoléonien de Montbéliard (Archives du Doubs, 3P389)</a></li>
+        <li><a href="https://www.montbeliard.fr/mes-sorties-mes-activites/archives-municipales/decouvrir-les-archives/attachment/03_reglement_reutilisation_des_donnees">Ville de Montbéliard – Règlement de réutilisation des données publiques des Archives municipales</a></li>
+        <li><a href="https://www.montbeliard.fr/content/uploads/2024/11/La_Revolution_francaise_et_le_rattachement_du_comte_de_Montbeliard_a_la_France_-_PH15-1.pdf">Archives municipales – Le rattachement du comté de Montbéliard à la France</a></li>
+        <li><a href="https://hls-dhs-dss.ch/fr/articles/006648">Dictionnaire historique de la Suisse – Le comté de Montbéliard et le Wurtemberg</a></li>
+      </ol>
+    </section>
+
   </main>
 
   <footer>
-    <strong>Maison Lumos Culturae</strong> · Master Produits et Services Multimédia · UFR STGI
-    · <a href="../index.html">← Toutes les maisons</a>
+    Maison Lumos Culturae · Master Produits et Services Multimédia · UFR STGI · <a href="../index.html">← Toutes les maisons</a>
   </footer>
 </body>
 </html>
